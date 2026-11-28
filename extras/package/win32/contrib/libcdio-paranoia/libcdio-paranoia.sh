@@ -13,6 +13,7 @@ case $1 in
     cd temp
     tar xvjf $NAME-$VERSION.tar.bz2
     cd $NAME-$VERSION
+    cat ../../gcc-15.patch | patch -p1
     autoreconf -fi
     ./configure --prefix=$PREFIX --enable-shared --disable-static --disable-cxx --disable-example-progs --build=${MINGW_HOST} --host=${MINGW_HOST}
     make -j${JOBS}

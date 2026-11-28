@@ -13,7 +13,7 @@ case $1 in
     cd temp
     tar xvJf $NAME-$VERSION.tar.xz
     cd $NAME-$VERSION
-    ./configure --prefix=$PREFIX --enable-shared --disable-static --disable-external-libs --disable-sqlite
+    CFLAGS=-std=c99 ./configure --prefix=$PREFIX --enable-shared --disable-static --disable-external-libs --disable-sqlite
     make -j${JOBS}
     make install
 
