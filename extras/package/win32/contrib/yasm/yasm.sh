@@ -13,7 +13,7 @@ case $1 in
     cd temp
     tar xvzf $NAME-$VERSION.tar.gz
     cd $NAME-$VERSION
-    ./configure --prefix=$PREFIX --disable-nls
+    CFLAGS=-std=c99 ./configure --prefix=$PREFIX --disable-nls
     make -j${JOBS}
     make install
 
