@@ -2,7 +2,7 @@
 
 LIB_NAMES+='qtbase-qt6 qttools-qt6 qttranslations-qt6 qtimageformats-qt6'
 
-export QT_VERSION=6.11.3
+export QT_VERSION=6.12.1
 export DEV_PATH=/c/devel
 
 
@@ -11,13 +11,13 @@ if [ "$1" == "--install-win64" ]; then
     export MINGW64_PATH=${DEV_PATH}/mingw64
     export QT6_PATH=${DEV_PATH}/qt6-win64
     export ZLIB_ROOT=${MINGW32_PATH}/x86_64-w64-mingw32
-    export PATH=${PATH}:${MINGW64_PATH}/bin:${QT6_PATH}/bin:${PREFIX}/bin
+    export PATH=${PATH}:${MINGW64_PATH}/bin:${MINGW64_PATH}/opt/bin:${QT6_PATH}/bin:${PREFIX}/bin
 else
     export PREFIX=C:\\devel\\qt6
     export MINGW32_PATH=${DEV_PATH}/mingw32
     export QT6_PATH=${DEV_PATH}/qt6
     export ZLIB_ROOT=${MINGW32_PATH}/i686-w64-mingw32
-    export PATH=${PATH}:${MINGW32_PATH}/bin:${QT6_PATH}/bin:${PREFIX}/bin
+    export PATH=${PATH}:${MINGW32_PATH}/bin:${MINGW32_PATH}/opt/bin:${QT6_PATH}/bin:${PREFIX}/bin
 fi
 
 export STRIP=false
