@@ -17,15 +17,16 @@ This repository is an archive which tracks the [Qmmp source code](https://source
 
 | Field&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Value |
 |:---|:---|
-| Latest SVN revision | [`r13340`](https://github.com/cacfd3a/qmmp-git/commit/e9d07743010b016de95e95f6ba1f5a8b827586c2) |
-| Last changed | 2026-11-28 21:46:34 UTC |
+| Latest SVN revision | [`r13341`](https://github.com/cacfd3a/qmmp-git/commit/31d7d36f4640429e813cc99f4a056eb432392cc3) |
+| Last changed | 2026-11-29 07:35:51 UTC |
 | Branches | [51](https://github.com/cacfd3a/qmmp-git/branches) |
 | Tags (3) | [`qmmp-2.4.3`](https://github.com/cacfd3a/qmmp-git/releases/tag/qmmp-2.4.3) [`qmmp-2.4.2`](https://github.com/cacfd3a/qmmp-git/releases/tag/qmmp-2.4.2) [`qmmp-2.4.1`](https://github.com/cacfd3a/qmmp-git/releases/tag/qmmp-2.4.1) |
 #### Recent commits (last 10)
 
 | | Revision&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Date&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Message |
 |---:|:---|:---|:---|
-| → | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13340`](https://github.com/cacfd3a/qmmp-git/commit/e9d07743010b016de95e95f6ba1f5a8b827586c2) | 2026-11-28 20:37 | win32 toolchain: fixed yasm build |
+| → | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13341`](https://github.com/cacfd3a/qmmp-git/commit/31d7d36f4640429e813cc99f4a056eb432392cc3) | 2026-11-28 22:00 | win32 toolchain: gcc-15 fixes |
+| | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13340`](https://github.com/cacfd3a/qmmp-git/commit/e9d07743010b016de95e95f6ba1f5a8b827586c2) | 2026-11-28 20:37 | win32 toolchain: fixed yasm build |
 | | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13339`](https://github.com/cacfd3a/qmmp-git/commit/14538d4c13664e5cd76270cf45a160edb12fba97) | 2026-11-28 20:37 | win32 toolchain: curl-8.23.0 |
 | | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13338`](https://github.com/cacfd3a/qmmp-git/commit/ac656029797ca1caf7bb4bb5b30ec188c7793de1) | 2026-11-28 19:29 | win32 toolchain: qt-6.12.1 |
 | | [`qmmp-2.4`](https://github.com/cacfd3a/qmmp-git/tree/qmmp-2.4)/[`r13337`](https://github.com/cacfd3a/qmmp-git/commit/cbb6ac2fbce9f6618c6e46583a8f671f1196b408) | 2026-11-21 09:56 | updated changelogs |
@@ -34,7 +35,6 @@ This repository is an archive which tracks the [Qmmp source code](https://source
 | | [`qmmp-0.12`](https://github.com/cacfd3a/qmmp-git/tree/qmmp-0.12)/[`r13334`](https://github.com/cacfd3a/qmmp-git/commit/204a8bf2ebdb26a0619eca633dfc44ff5f6ed29c) | 2026-11-04 13:44 | version bump |
 | | [`qmmp-0.12`](https://github.com/cacfd3a/qmmp-git/tree/qmmp-0.12)/[`r13333`](https://github.com/cacfd3a/qmmp-git/commit/a08e46b46a88add91c2a8838de396571f4d6257e) | 2026-11-04 13:25 | gme: fixed fade out setting (#1245) |
 | | [`qmmp-1.7`](https://github.com/cacfd3a/qmmp-git/tree/qmmp-1.7)/[`r13332`](https://github.com/cacfd3a/qmmp-git/commit/d17bd85030230d20174a3de2e67ead0a8f2740cb) | 2026-11-04 13:21 | gme: fixed fade out setting (#1245) |
-| | [`qmmp-2.4`](https://github.com/cacfd3a/qmmp-git/tree/qmmp-2.4)/[`r13331`](https://github.com/cacfd3a/qmmp-git/commit/b465c2a6b1d0dd6096a2758963e9353a3e7d983a) | 2026-11-04 13:19 | gme: fixed fade out setting (#1245) |
 ## Description
 Qmmp is an audio-player, written with the help of the Qt library. The user interface is similar to [Winamp](https://nl.wikipedia.org/wiki/Winamp) or [XMMS](https://nl.wikipedia.org/wiki/XMMS). Alternative user interfaces are available, for example by downloading `.wsz` files from the [Webamp Skin Museum](https://skins.webamp.org/).
 
