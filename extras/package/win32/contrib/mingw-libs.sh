@@ -1,7 +1,7 @@
 #!/bin/sh
 
 LIB_NAMES+='pkg-config yasm libmad mpg123 libogg libvorbis flac libsndfile opus opusfile '
-LIB_NAMES+='libbs2b curl libcdio libcdio-paranoia libgnurx libcddb libgme libxmp musepack '
+LIB_NAMES+='libbs2b libcdio libcdio-paranoia libgnurx libcddb libgme libxmp musepack '
 LIB_NAMES+='xa enca soxr librcd 7z '
 LIB_NAMES+='libbinio adplug ' #adplug
 
@@ -10,6 +10,12 @@ if [ -n "`uname | grep 5.1`"  ]; then
     export WGET_ARGS=--no-check-certificate
 else
     LIB_NAMES+='utf8cpp taglib ffmpeg libresidfp libsidplayfp wavpack glew projectm'
+fi
+
+if [ -n "`uname | grep 5.1`" ] || [ -n "`uname | grep 6.1`"  ]; then
+   LIB_NAMES+=' curl-8.17'
+else
+   LIB_NAMES+=' curl'
 fi
 
 export DEV_PATH=/c/devel

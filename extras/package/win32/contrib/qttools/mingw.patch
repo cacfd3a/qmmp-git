@@ -1,0 +1,12 @@
+diff -U3 -r qttools-everywhere-src-5.15.19-old/src/assistant/qcollectiongenerator/main.c qttools-everywhere-src-5.15.19-new/src/assistant/qcollectiongenerator/main.c
+--- qttools-everywhere-src-5.15.19-old/src/assistant/qcollectiongenerator/main.c	2025-11-19 23:21:23 +0300
++++ qttools-everywhere-src-5.15.19-new/src/assistant/qcollectiongenerator/main.c	2026-11-29 13:59:19 +0300
+@@ -98,7 +98,7 @@
+ 
+     argv[0] = newPath;
+ #ifdef _WIN32
+-    const intptr_t ret = _spawnvp(_P_WAIT, newPath, argv);
++    const intptr_t ret = _spawnvp(_P_WAIT, newPath, (const char *const *) argv);
+     if (ret == -1) {
+         fprintf(stderr, "Error while executing \"%s\" tool.\n", newPath);
+         return 3;

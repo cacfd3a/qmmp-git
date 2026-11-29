@@ -14,6 +14,7 @@ case $1 in
     cd temp
     tar xvJf $NAME-$VERSION.tar.xz
     cd $BUILD_ROOT
+    cat ../../mingw.patch | patch -p1
     qmake
     mingw32-make -j${JOBS}
     mingw32-make install
