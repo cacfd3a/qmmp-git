@@ -30,10 +30,8 @@ extern "C"{
 static int ffmpeg_read(void *data, uint8_t *buf, int size)
 {
     DecoderFFmpeg *d = (DecoderFFmpeg*)data;
-#if(LIBAVFORMAT_VERSION_INT >= AV_VERSION_INT(57,84,101))
     if(d->input()->atEnd())
         return AVERROR_EOF;
-#endif
     size = static_cast<int>(d->input()->read((char*)buf, size));
     if(size < 0)
         return AVERROR(EPIPE);
@@ -144,12 +142,7 @@ bool DecoderFFmpeg::initialize()
     qCDebug(plugin, "detected format: %s", fmt->long_name);
     qCDebug(plugin, "=%s=", fmt->name);
 
-#if(LIBAVCODEC_VERSION_INT >= AV_VERSION_INT(58,10,100)) //ffmpeg-3.5
     m_input_buf = (uchar*)av_malloc(INPUT_BUFFER_SIZE + AV_INPUT_BUFFER_PADDING_SIZE);
-#else
-    m_input_buf = (uchar*)av_malloc(INPUT_BUFFER_SIZE + FF_INPUT_BUFFER_PADDING_SIZE);
-#endif
-
     if(!m_input_buf)
     {
         qCWarning(plugin, "unable to allocate input buffer");
