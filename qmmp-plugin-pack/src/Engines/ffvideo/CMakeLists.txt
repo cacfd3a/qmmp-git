@@ -4,8 +4,8 @@ project(libffvideo)
 add_definitions(-D__STDC_CONSTANT_MACROS)
 
 # minimal supported version
-# ffmpeg-4.4: libavcodec-58.134.100, libavformat-58.76.100, libavutil-56.70.100
-pkg_check_modules(FFMPEG libavcodec>=58.134.0 libavformat>=58.76.0 libavutil>=56.70.0 IMPORTED_TARGET)
+# ffmpeg-4.4: libavcodec-58.134.100, libavformat-58.76.100, libavutil-56.70.100, libswscale-5.9.100, libswresample-3.9.100
+pkg_check_modules(FFMPEG libavcodec>=58.134.0 libavformat>=58.76.0 libavutil>=56.70.0 libswscale>=5.9 libswresample>=3.9 IMPORTED_TARGET)
 
 SET(libffvideo_SRCS
   audiothread.cpp
