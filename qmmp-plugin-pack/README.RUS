@@ -23,7 +23,7 @@ Qmmp Plugin Pack
 - taglib >= 1.12
 - libmodplug >= 0.8.4 (опционально)
 - libsamplerate >= 0.1.2 (опционально)
-- ffmpeg >= 3.4 (опционально)
+- ffmpeg >= 4.4 (опционально)
 - libmms >= 0.4 (опционально)
 - libtimidity >= 0.2.7 (опционально)
 - libmpv (опционально)

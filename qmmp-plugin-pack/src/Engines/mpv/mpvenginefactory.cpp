@@ -33,13 +33,7 @@ extern "C"{
 // MpvEngineFactory
 
 MpvEngineFactory::MpvEngineFactory()
-{
-#if (LIBAVCODEC_VERSION_INT < AV_VERSION_INT(58,10,100)) //ffmpeg-3.5
-    avcodec_register_all();
-    avformat_network_init();
-    av_register_all();
-#endif
-}
+{}
 
 EngineProperties MpvEngineFactory::properties() const
 {

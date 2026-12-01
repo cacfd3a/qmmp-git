@@ -4,8 +4,8 @@ project(libmpv)
 add_definitions(-D__STDC_CONSTANT_MACROS)
 
 # minimal supported version
-# ffmpeg-3.4: libavcodec-57.107.100, libavformat-57.83.100, libavutil-55.78.100
-pkg_check_modules(MPV mpv libavcodec>=57.107.0 libavformat>=57.83.0 libavutil>=55.78.0 IMPORTED_TARGET)
+# ffmpeg-4.4: libavcodec-55.134.100, libavformat-58.76.100, libavutil-56.70.100
+pkg_check_modules(MPV mpv libavcodec>=58.134.100 libavformat>=58.76.0 libavutil>=56.70.0 IMPORTED_TARGET)
 
 SET(libmpv_SRCS
   mpvengine.cpp

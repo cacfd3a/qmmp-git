@@ -23,7 +23,7 @@ Requirements:
 - taglib >= 1.12
 - libmodplug >= 0.8.4 (optional)
 - libsamplerate >= 0.1.2 (optional)
-- ffmpeg >= 3.4 (optional)
+- ffmpeg >= 4.4 (optional)
 - libmms >= 0.4 (optional)
 - libtimidity >= 0.2.7 (optional)
 - libmpv (optional)
