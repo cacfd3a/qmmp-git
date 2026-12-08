@@ -2,7 +2,7 @@
 
 Fork of [Qmmp](https://qmmp.ylsoftware.com/), a Qt-based multimedia player that supports Winamp-like skins. This fork adds support for Artist / Album filtering to the Media Library so that it behaves more like the Media Library in Winamp 2. When running in skinned mode, this fork also applies the loaded skin to the widget window and enables snapping to group the secondary windows together, just like with the Equalizer and Playlist windows.
 
-<img width="743" height="889" alt="Qmmp with media library" src="https://github.com/user-attachments/assets/53ce869b-a76a-4467-97e2-4519be000f64" />
+<a href="https://github.com/cacfd3a/qmmp-git/tree/feature/media-library"><img width="743" height="889" alt="qmmp media player with media library" src="https://github.com/user-attachments/assets/f85a13bf-d91e-4f1c-9d1c-d1a749403be6" /></a>
 
 
 This fork tracks upstream Qmmp and should only modifies the code to bring the Media Library plugin in line with the features I'd like and to package the app up nicely. Everything else in the core player (decoders, output plugins, UI, effects) is untouched.
