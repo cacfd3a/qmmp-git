@@ -9,7 +9,7 @@ This fork tracks upstream Qmmp and should only modifies the code to bring the Me
 
 ---
 
-## TODO
+## ~TODO~ (done and good enough for personal use)
 
 - [x] **Artist pane**: list of all artists in the library, with an "All (N Artists)" entry at the top
 - [x] **Album pane**: shows albums for the selected artist(s), with an "All (N Albums)" entry
