@@ -41,7 +41,7 @@ public:
     ~HistoryWindow();
 
 private slots:
-    void on_executeButton_clicked();
+    void on_searchButton_clicked();
     void on_lastWeekButton_clicked();
     void on_lastMonthButton_clicked();
     void on_historyTreeWidget_itemDoubleClicked(QTreeWidgetItem *item, int);

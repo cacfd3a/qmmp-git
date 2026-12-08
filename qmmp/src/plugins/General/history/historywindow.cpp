@@ -49,6 +49,16 @@ HistoryWindow::HistoryWindow(const QSqlDatabase &db, QWidget *parent) :
     setAttribute(Qt::WA_QuitOnClose, false);
     m_db = db;
 
+    m_ui->filterComboBox->addItem(tr("Title"), u"Title"_s);
+    m_ui->filterComboBox->addItem(tr("Artist"), u"Artist"_s);
+    m_ui->filterComboBox->addItem(tr("Album"), u"Album"_s);
+    m_ui->filterComboBox->addItem(tr("Album Artist"), u"AlbumArtist"_s);
+    m_ui->filterComboBox->addItem(tr("Comment"), u"Comment"_s);
+    m_ui->filterComboBox->addItem(tr("Composer"), u"Composer"_s);
+    m_ui->filterComboBox->addItem(tr("Genre"), u"Genre"_s);
+    m_ui->filterComboBox->addItem(tr("Track"), u"Track"_s);
+    m_ui->filterComboBox->addItem(tr("Year"), u"Year"_s);
+
     QDateTime t = QDateTime::currentDateTime();
     t.setTime(QTime(23, 59, 0 ,0));
     m_ui->toDateEdit->setDateTime(t);
@@ -67,7 +77,7 @@ HistoryWindow::HistoryWindow(const QSqlDatabase &db, QWidget *parent) :
     connect(m_ui->historyTreeWidget->header(), &QHeaderView::sortIndicatorChanged, this, &HistoryWindow::onSortIndicatorChanged);
     m_order = m_ui->historyTreeWidget->header()->sortIndicatorOrder();
 
-    on_executeButton_clicked();
+    on_searchButton_clicked();
 }
 
 HistoryWindow::~HistoryWindow()
@@ -85,9 +95,21 @@ void HistoryWindow::loadHistory()
     Qt::SortOrder order = m_ui->historyTreeWidget->header()->sortIndicatorOrder();
     QSqlQuery query(m_db);
 
-    query.prepare(QStringLiteral("SELECT Timestamp,Title,Artist,AlbumArtist,Album,Comment,Genre,Composer,Track,Year,Duration,URL,ID "
-                                 "FROM track_history WHERE Timestamp BETWEEN :from and :to ORDER BY id %1")
-                      .arg(order == Qt::DescendingOrder ? u"DESC"_s : u"ASC"_s));
+    QString queryString = QStringLiteral("SELECT Timestamp,Title,Artist,AlbumArtist,Album,Comment,Genre,Composer,Track,Year,"
+                                         "Duration,URL,ID FROM track_history WHERE (Timestamp BETWEEN :from and :to)");
+
+    if(!m_ui->filterLineEdit->text().isEmpty())
+    {
+        queryString.append(QStringLiteral(" AND (%1 LIKE \"%%2%\" OR %1 LIKE \"%%3%\" OR %1 LIKE \"%%4%\" OR %1 LIKE \"%%5%\")")
+                               .arg(m_ui->filterComboBox->currentData().toString(),
+                                    m_ui->filterLineEdit->text(),
+                                    m_ui->filterLineEdit->text().toLower(),
+                                    m_ui->filterLineEdit->text().toUpper(),
+                                    m_ui->filterLineEdit->text().left(1).toUpper() + m_ui->filterLineEdit->text().mid(1)
+                                    ));
+    }
+    queryString.append(QStringLiteral(" ORDER BY id %1").arg(order == Qt::DescendingOrder ? u"DESC"_s : u"ASC"_s));
+    query.prepare(queryString);
 
     query.bindValue(u":from"_s, m_ui->fromDateEdit->dateTime().toUTC().toString(u"yyyy-MM-dd hh:mm:ss"_s));
     query.bindValue(u":to"_s, m_ui->toDateEdit->dateTime().toUTC().toString(u"yyyy-MM-dd hh:mm:ss"_s));
@@ -101,18 +123,18 @@ void HistoryWindow::loadHistory()
     QColor bgColor = palette().color(QPalette::Highlight);
     QColor textColor = palette().color(QPalette::HighlightedText);
 
-    while (query.next())
+    while(query.next())
     {
         TrackInfo info;
-        info.setValue(Qmmp::TITLE,  query.value(1).toString());
-        info.setValue(Qmmp::ARTIST,  query.value(2).toString());
-        info.setValue(Qmmp::ALBUMARTIST,  query.value(3).toString());
-        info.setValue(Qmmp::ALBUM,  query.value(4).toString());
-        info.setValue(Qmmp::COMMENT,  query.value(5).toString());
-        info.setValue(Qmmp::GENRE,  query.value(6).toString());
-        info.setValue(Qmmp::COMPOSER,  query.value(7).toString());
-        info.setValue(Qmmp::TRACK,  query.value(8).toString());
-        info.setValue(Qmmp::YEAR,  query.value(9).toString());
+        info.setValue(Qmmp::TITLE, query.value(1).toString());
+        info.setValue(Qmmp::ARTIST, query.value(2).toString());
+        info.setValue(Qmmp::ALBUMARTIST, query.value(3).toString());
+        info.setValue(Qmmp::ALBUM, query.value(4).toString());
+        info.setValue(Qmmp::COMMENT, query.value(5).toString());
+        info.setValue(Qmmp::GENRE, query.value(6).toString());
+        info.setValue(Qmmp::COMPOSER, query.value(7).toString());
+        info.setValue(Qmmp::TRACK, query.value(8).toString());
+        info.setValue(Qmmp::YEAR, query.value(9).toString());
         info.setDuration(query.value(10).toInt());
         info.setPath(query.value(11).toString());
 
@@ -437,7 +459,7 @@ void HistoryWindow::closeEvent(QCloseEvent *)
     settings.endGroup();
 }
 
-void HistoryWindow::on_executeButton_clicked()
+void HistoryWindow::on_searchButton_clicked()
 {
     loadHistory();
     loadDistribution();
@@ -454,7 +476,7 @@ void HistoryWindow::on_lastWeekButton_clicked()
     t.setTime(QTime(0, 0, 0, 0));
     t = t.addDays(-t.date().dayOfWeek() + 1);
     m_ui->fromDateEdit->setDateTime(t);
-    on_executeButton_clicked();
+    on_searchButton_clicked();
 }
 
 void HistoryWindow::on_lastMonthButton_clicked()
@@ -465,7 +487,7 @@ void HistoryWindow::on_lastMonthButton_clicked()
     t.setTime(QTime(0, 0, 0, 0));
     t.setDate(QDate(t.date().year(), t.date().month(), 1)); ;
     m_ui->fromDateEdit->setDateTime(t);
-    on_executeButton_clicked();
+    on_searchButton_clicked();
 }
 
 void HistoryWindow::on_historyTreeWidget_itemDoubleClicked(QTreeWidgetItem *item, int)
