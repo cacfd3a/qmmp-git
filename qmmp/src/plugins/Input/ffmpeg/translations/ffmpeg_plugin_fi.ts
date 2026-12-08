@@ -4,32 +4,32 @@
 <context>
     <name>DecoderFFmpegFactory</name>
     <message>
-        <location filename="../decoderffmpegfactory.cpp" line="153"/>
+        <location filename="../decoderffmpegfactory.cpp" line="147"/>
         <source>FFmpeg Plugin</source>
         <translation>FFmpeg-liitännäinen</translation>
     </message>
     <message>
-        <location filename="../decoderffmpegfactory.cpp" line="155"/>
+        <location filename="../decoderffmpegfactory.cpp" line="149"/>
         <source>FFmpeg Formats</source>
         <translation>FFmpeg formaatit</translation>
     </message>
     <message>
-        <location filename="../decoderffmpegfactory.cpp" line="349"/>
+        <location filename="../decoderffmpegfactory.cpp" line="343"/>
         <source>About FFmpeg Audio Plugin</source>
         <translation>Tietoja: FFmpeg Audio Plugin</translation>
     </message>
     <message>
-        <location filename="../decoderffmpegfactory.cpp" line="350"/>
+        <location filename="../decoderffmpegfactory.cpp" line="344"/>
         <source>Qmmp FFmpeg Audio Plugin</source>
         <translation>Qmmp FFmpeg Audio Plugin</translation>
     </message>
     <message>
-        <location filename="../decoderffmpegfactory.cpp" line="351"/>
+        <location filename="../decoderffmpegfactory.cpp" line="345"/>
         <source>Compiled against:</source>
         <translation>Koostettu:</translation>
     </message>
     <message>
-        <location filename="../decoderffmpegfactory.cpp" line="368"/>
+        <location filename="../decoderffmpegfactory.cpp" line="362"/>
         <source>Written by: Ilya Kotov &lt;forkotov02@ya.ru&gt;</source>
         <translation>Kirjoittanut: Ilya Kotov &lt;forkotov02@ya.ru&gt;</translation>
     </message>
