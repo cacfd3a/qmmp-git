@@ -76,12 +76,12 @@
     <message>
         <location filename="../historywindow.ui" line="30"/>
         <source>Time range:</source>
-        <translation type="unfinished"></translation>
+        <translation>Przedział czasowy:</translation>
     </message>
     <message>
         <location filename="../historywindow.ui" line="120"/>
         <source>Search</source>
-        <translation type="unfinished"></translation>
+        <translation>Szukaj</translation>
     </message>
     <message>
         <location filename="../historywindow.ui" line="159"/>
@@ -142,37 +142,37 @@
     <message>
         <location filename="../historywindow.cpp" line="52"/>
         <source>Title</source>
-        <translation type="unfinished"></translation>
+        <translation>Tytuł</translation>
     </message>
     <message>
         <location filename="../historywindow.cpp" line="54"/>
         <source>Album</source>
-        <translation type="unfinished"></translation>
+        <translation>Album</translation>
     </message>
     <message>
         <location filename="../historywindow.cpp" line="55"/>
         <source>Album Artist</source>
-        <translation type="unfinished"></translation>
+        <translation>Artysta albumu</translation>
     </message>
     <message>
         <location filename="../historywindow.cpp" line="56"/>
         <source>Comment</source>
-        <translation type="unfinished"></translation>
+        <translation>Komentarz</translation>
     </message>
     <message>
         <location filename="../historywindow.cpp" line="57"/>
         <source>Composer</source>
-        <translation type="unfinished"></translation>
+        <translation>Kompozytor</translation>
     </message>
     <message>
         <location filename="../historywindow.cpp" line="59"/>
         <source>Track</source>
-        <translation type="unfinished"></translation>
+        <translation>Ścieżka</translation>
     </message>
     <message>
         <location filename="../historywindow.cpp" line="60"/>
         <source>Year</source>
-        <translation type="unfinished"></translation>
+        <translation>Rok</translation>
     </message>
     <message>
         <location filename="../historywindow.cpp" line="147"/>

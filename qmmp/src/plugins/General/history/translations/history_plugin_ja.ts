@@ -76,12 +76,12 @@
     <message>
         <location filename="../historywindow.ui" line="30"/>
         <source>Time range:</source>
-        <translation type="unfinished"></translation>
+        <translation>期間 :</translation>
     </message>
     <message>
         <location filename="../historywindow.ui" line="120"/>
         <source>Search</source>
-        <translation type="unfinished"></translation>
+        <translation>検索</translation>
     </message>
     <message>
         <location filename="../historywindow.ui" line="159"/>
@@ -142,37 +142,37 @@
     <message>
         <location filename="../historywindow.cpp" line="52"/>
         <source>Title</source>
-        <translation type="unfinished"></translation>
+        <translation>タイトル</translation>
     </message>
     <message>
         <location filename="../historywindow.cpp" line="54"/>
         <source>Album</source>
-        <translation type="unfinished"></translation>
+        <translation>アルバム</translation>
     </message>
     <message>
         <location filename="../historywindow.cpp" line="55"/>
         <source>Album Artist</source>
-        <translation type="unfinished"></translation>
+        <translation>アルバムアーティスト</translation>
     </message>
     <message>
         <location filename="../historywindow.cpp" line="56"/>
         <source>Comment</source>
-        <translation type="unfinished"></translation>
+        <translation>コメント</translation>
     </message>
     <message>
         <location filename="../historywindow.cpp" line="57"/>
         <source>Composer</source>
-        <translation type="unfinished"></translation>
+        <translation>作曲者</translation>
     </message>
     <message>
         <location filename="../historywindow.cpp" line="59"/>
         <source>Track</source>
-        <translation type="unfinished"></translation>
+        <translation>トラック</translation>
     </message>
     <message>
         <location filename="../historywindow.cpp" line="60"/>
         <source>Year</source>
-        <translation type="unfinished"></translation>
+        <translation>年</translation>
     </message>
     <message>
         <location filename="../historywindow.cpp" line="147"/>
