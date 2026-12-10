@@ -17,24 +17,24 @@ This repository is an archive which tracks the [Qmmp source code](https://source
 
 | Field&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Value |
 |:---|:---|
-| Latest SVN revision | [`r13351`](https://github.com/cacfd3a/qmmp-git/commit/450f2f3802fa27d0c1c72610332d7b99afd8d949) |
-| Last changed | 2026-12-09 00:48:54 UTC |
+| Latest SVN revision | [`r13354`](https://github.com/cacfd3a/qmmp-git/commit/eb0d19df4e83d041d23fb6dea27a5ac1358288da) |
+| Last changed | 2026-12-10 05:05:33 UTC |
 | Branches | [51](https://github.com/cacfd3a/qmmp-git/branches) |
 | Tags (3) | [`qmmp-2.4.3`](https://github.com/cacfd3a/qmmp-git/releases/tag/qmmp-2.4.3) [`qmmp-2.4.2`](https://github.com/cacfd3a/qmmp-git/releases/tag/qmmp-2.4.2) [`qmmp-2.4.1`](https://github.com/cacfd3a/qmmp-git/releases/tag/qmmp-2.4.1) |
 #### Recent commits (last 10)
 
 | | Revision&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Date&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Message |
 |---:|:---|:---|:---|
-| → | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13351`](https://github.com/cacfd3a/qmmp-git/commit/450f2f3802fa27d0c1c72610332d7b99afd8d949) | 2026-12-08 18:10 | updated .ts files |
+| → | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13354`](https://github.com/cacfd3a/qmmp-git/commit/eb0d19df4e83d041d23fb6dea27a5ac1358288da) | 2026-12-09 10:16 | updated translations |
+| | [`qmmp-plugin-pack-2.3`](https://github.com/cacfd3a/qmmp-git/tree/qmmp-plugin-pack-2.3)/[`r13353`](https://github.com/cacfd3a/qmmp-git/commit/f181c1b265402a862f4b32f6996f0d9474c4bcbb) | 2026-12-09 08:45 | updated transifex config |
+| | [`qmmp-2.3`](https://github.com/cacfd3a/qmmp-git/tree/qmmp-2.3)/[`r13352`](https://github.com/cacfd3a/qmmp-git/commit/a1451843cf520c39e76d4ca517ca80cdd0bec4ad) | 2026-12-09 08:44 | updated transifex config |
+| | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13351`](https://github.com/cacfd3a/qmmp-git/commit/450f2f3802fa27d0c1c72610332d7b99afd8d949) | 2026-12-08 18:10 | updated .ts files |
 | | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13350`](https://github.com/cacfd3a/qmmp-git/commit/4bed553744142754a27adfd6982a27449ea9f87d) | 2026-12-08 18:07 | history: added text search |
 | | [`qmmp-2.4`](https://github.com/cacfd3a/qmmp-git/tree/qmmp-2.4)/[`r13349`](https://github.com/cacfd3a/qmmp-git/commit/2e4634ca125d466fedfcfb762c03bb1848eabcbc) | 2026-12-08 17:53 | fixed changelog |
 | | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13348`](https://github.com/cacfd3a/qmmp-git/commit/254a64fb703f07d6567f20e06a2a586f3009ef19) | 2026-12-05 19:47 | win32 toolchain: libgme-0.6.6 |
 | | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13347`](https://github.com/cacfd3a/qmmp-git/commit/fb07dfed4dd7eead677b2f1e37fc836a220ad713) | 2026-12-01 15:23 | ffvideo: fixed linking |
 | | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13346`](https://github.com/cacfd3a/qmmp-git/commit/066088164232db1e24e6ae5d412f86f0e48de64f) | 2026-12-01 11:25 | increased minimum required version of ffmpeg to 4.4.0 |
 | | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13345`](https://github.com/cacfd3a/qmmp-git/commit/d7756718d4aaec5ca2f15024684288a5d0e297eb) | 2026-12-01 11:07 | increased minimum required version of ffmpeg to 4.4.0 |
-| | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13344`](https://github.com/cacfd3a/qmmp-git/commit/bb76a9493f7d029f6ebf869ae56783fb4382d2e5) | 2026-11-29 14:20 | win32 toolchain: fixed win7 support |
-| | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13343`](https://github.com/cacfd3a/qmmp-git/commit/4d033afe21d86691e2ff536b64c3f191412afac1) | 2026-11-29 12:22 | win32 toolchain: added curl-8.17 |
-| | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13342`](https://github.com/cacfd3a/qmmp-git/commit/a48a2ae8e593520d1405b7209f79cff19b409d63) | 2026-11-29 08:40 | win32 toolchain: updated curl patch |
 ## Description
 Qmmp is an audio-player, written with the help of the Qt library. The user interface is similar to [Winamp](https://nl.wikipedia.org/wiki/Winamp) or [XMMS](https://nl.wikipedia.org/wiki/XMMS). Alternative user interfaces are available, for example by downloading `.wsz` files from the [Webamp Skin Museum](https://skins.webamp.org/).
 
