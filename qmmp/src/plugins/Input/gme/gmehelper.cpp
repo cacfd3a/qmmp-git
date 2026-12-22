@@ -86,11 +86,13 @@ QList<TrackInfo> GmeHelper::createPlayList(TrackInfo::Parts parts)
     for(int i = 0; i < count; ++i)
     {
         TrackInfo info;
-        if(!gme_track_info(m_emu, &track_info, i))
+        if(gme_track_info(m_emu, &track_info, i))
         {
-            if(track_info->length <= 0)
-                track_info->length = track_info->intro_length + track_info->loop_length * 2;
+            list.clear();
+            return list;
         }
+        if(track_info->length <= 0)
+            track_info->length = track_info->intro_length + track_info->loop_length * 2;
         if(track_info->length <= 0)
             track_info->length = (long) (2.5 * 60 * 1000);
         if(track_info->length < m_fade_length)
