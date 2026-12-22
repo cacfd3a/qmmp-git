@@ -39,6 +39,12 @@ LADSPAHost *LADSPAHost::m_instance = nullptr;
 
 /* Based on xmms_ladspa */
 
+LADSPAEffect::~LADSPAEffect()
+{
+    qDeleteAll(controls);
+    controls.clear();
+}
+
 LADSPAHost::LADSPAHost(QObject *parent) : QObject(parent)
 {
     m_instance = this;

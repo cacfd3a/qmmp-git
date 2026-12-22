@@ -66,6 +66,7 @@ public:
 class LADSPAEffect
 {
 public:
+    ~LADSPAEffect();
     LADSPAPlugin *plugin;
     QList<int> in_ports, out_ports;
     QList<LADSPA_Handle> handles;
