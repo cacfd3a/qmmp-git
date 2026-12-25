@@ -21,11 +21,8 @@
 #include <QSettings>
 #include <QSocketNotifier>
 
-#include <stdio.h>
-#include <stdint.h>
 #include <stdlib.h>
 #include <string.h>
-#include <iostream>
 #include <qmmp/buffer.h>
 #include <qmmp/visual.h>
 #include <qmmp/statehandler.h>
