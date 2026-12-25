@@ -477,6 +477,7 @@ void HttpStreamReader::readICYMetaData()
             m_mutex.lock();
         }
         qint64 l = readBuffer(packet, size);
+        packet[size - 1] = 0; //set terminating null if missing
         qCDebug(plugin, "ICY metadata: %s", packet);
         parseICYMetaData(packet, l);
         delete [] packet;
