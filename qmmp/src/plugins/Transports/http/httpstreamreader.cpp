@@ -517,7 +517,7 @@ void HttpStreamReader::parseICYMetaData(char *data, qint64 size)
                 if(l.count() > 1)
                 {
                     metaData.insert(Qmmp::ARTIST, l.at(0));
-                    metaData.insert(Qmmp::TITLE, l.at(1));
+                    metaData.insert(Qmmp::TITLE, l.mid(1).join(u" - "_s));
                 }
                 else
                     metaData.insert(Qmmp::TITLE, m_title);
