@@ -53,7 +53,7 @@ private:
     void getSoftDevices();
     void getCardDevices(int card);
     void getMixerDevices(QString card);
-    int getMixer(snd_mixer_t **mixer, QString card);
+    snd_mixer_t *getMixer(QString card);
     QStringList m_devices;
     QStringList m_cards;
 

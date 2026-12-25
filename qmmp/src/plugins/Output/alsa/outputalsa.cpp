@@ -58,8 +58,6 @@ OutputALSA::~OutputALSA()
 
 bool OutputALSA::initialize(quint32 freq, ChannelMap map, Qmmp::AudioFormat format)
 {
-    m_inited = false;
-
     if(pcm_handle)
         return false;
 
@@ -234,7 +232,6 @@ bool OutputALSA::initialize(quint32 freq, ChannelMap map, Qmmp::AudioFormat form
         qCWarning(plugin, "Unable to allocate buffer");
         return false;
     }
-    m_inited = true;
     return true;
 }
 
@@ -378,9 +375,6 @@ long OutputALSA::alsa_write(unsigned char *data, long size)
 
 void OutputALSA::uninitialize()
 {
-    if(!m_inited)
-        return;
-    m_inited = false;
     if(pcm_handle)
     {
         snd_pcm_drop(pcm_handle);
@@ -442,7 +436,7 @@ Volume::VolumeFlags VolumeALSA::flags() const
     return Volume::HasNotifySignal;
 }
 
-int VolumeALSA::setupMixer(QString card, QString device)
+bool VolumeALSA::setupMixer(QString card, QString device)
 {
     char *name;
     int err, index;
@@ -450,8 +444,8 @@ int VolumeALSA::setupMixer(QString card, QString device)
 
     qCDebug(plugin, "setupMixer()");
 
-    if((err = getMixer(&m_mixer, card)) < 0)
-        return err;
+    if(!(m_mixer = getMixer(card)))
+        return false;
 
     parseMixerName(device.toLatin1().data(), &name, &index);
 
@@ -528,35 +522,37 @@ snd_mixer_elem_t* VolumeALSA::getMixerElem(snd_mixer_t *mixer, char *name, int i
     return elem;
 }
 
-int VolumeALSA::getMixer(snd_mixer_t **mixer, QString card)
+snd_mixer_t *VolumeALSA::getMixer(QString card)
 {
     int err;
+    snd_mixer_t *mixer = nullptr;
 
-    if((err = snd_mixer_open(mixer, 0)) < 0)
+    if((err = snd_mixer_open(&mixer, 0)) < 0)
     {
         qCWarning(plugin, "Failed to open empty mixer: %s",
-                 snd_strerror(-err));
-        mixer = nullptr;
-        return -1;
+                 snd_strerror(err));
+        return nullptr;
     }
 
-    if((err = snd_mixer_attach(*mixer, card.toLatin1().constData())) < 0)
+    if((err = snd_mixer_attach(mixer, card.toLatin1().constData())) < 0)
     {
         qCWarning(plugin, "Attaching to mixer %s failed: %s",
-                 qPrintable(card), snd_strerror(-err));
-        return -1;
+                 qPrintable(card), snd_strerror(err));
+        snd_mixer_close(mixer);
+        return nullptr;
     }
-    if((err = snd_mixer_selem_register(*mixer, nullptr, nullptr)) < 0)
+    if((err = snd_mixer_selem_register(mixer, nullptr, nullptr)) < 0)
     {
-        qCWarning(plugin, "Failed to register mixer: %s",
-                 snd_strerror(-err));
-        return -1;
+        qCWarning(plugin, "Failed to register mixer: %s", snd_strerror(err));
+        snd_mixer_close(mixer);
+        return nullptr;
     }
-    if((err = snd_mixer_load(*mixer)) < 0)
+    if((err = snd_mixer_load(mixer)) < 0)
     {
         qCWarning(plugin, "Failed to load mixer: %s",
-                 snd_strerror(-err));
-        return -1;
+                 snd_strerror(err));
+        snd_mixer_close(mixer);
+        return nullptr;
     }
-    return (*mixer != nullptr);
+    return mixer;
 }

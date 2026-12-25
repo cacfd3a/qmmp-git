@@ -52,7 +52,6 @@ private:
     long alsa_write(unsigned char *data, long size);
     void uninitialize();
 
-    bool m_inited = false;
     bool m_use_mmap;
     //alsa
     snd_pcm_t *pcm_handle = nullptr;
@@ -80,9 +79,9 @@ public:
 
 private:
     //alsa mixer
-    int setupMixer(QString card, QString device);
+    bool setupMixer(QString card, QString device);
     void parseMixerName(char *str, char **name, int *index);
-    int getMixer(snd_mixer_t **m_mixer, QString card);
+    snd_mixer_t *getMixer(QString card);
     snd_mixer_elem_t* getMixerElem(snd_mixer_t *m_mixer, char *name, int index);
     snd_mixer_t *m_mixer = nullptr;
     snd_mixer_elem_t *pcm_element = nullptr;
