@@ -28,7 +28,7 @@ OutputNull::OutputNull() : Output()
 OutputNull::~OutputNull()
 {}
 
-bool OutputNull::initialize(quint32 freq, ChannelMap map, Qmmp::AudioFormat format)
+bool OutputNull::initialize(quint32 freq, const ChannelMap &map, Qmmp::AudioFormat format)
 {
     switch (format)
     {

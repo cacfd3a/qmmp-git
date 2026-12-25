@@ -33,7 +33,7 @@ FileWriterPlugin::~FileWriterPlugin()
     deinit();
 }
 
-void FileWriterPlugin::configure(quint32 srate, ChannelMap map)
+void FileWriterPlugin::configure(quint32 srate, const ChannelMap &map)
 {
     Effect::configure(srate, map);
     if(SoundCore::instance()->state() == Qmmp::Playing ||  SoundCore::instance()->state() == Qmmp::Paused)

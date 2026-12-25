@@ -64,7 +64,7 @@ void MonoToStereoPlugin::applyEffect(Buffer *b)
     }
 }
 
-void MonoToStereoPlugin::configure(quint32 freq, ChannelMap map)
+void MonoToStereoPlugin::configure(quint32 freq, const ChannelMap &map)
 {
     if(map.count() == 1)
     {

@@ -32,7 +32,7 @@ public:
     OutputOSS();
     virtual ~OutputOSS();
 
-    bool initialize(quint32, ChannelMap map, Qmmp::AudioFormat format) override;
+    bool initialize(quint32, const ChannelMap &map, Qmmp::AudioFormat format) override;
     //output api
     qint64 latency() override;
     qint64 writeAudio(unsigned char *data, qint64 maxSize) override;

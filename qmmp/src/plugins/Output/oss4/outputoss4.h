@@ -38,7 +38,7 @@ public:
     OutputOSS4();
     virtual ~OutputOSS4();
 
-    bool initialize(quint32, ChannelMap map, Qmmp::AudioFormat format) override;
+    bool initialize(quint32, const ChannelMap &map, Qmmp::AudioFormat format) override;
     int fd();
 
     //output api

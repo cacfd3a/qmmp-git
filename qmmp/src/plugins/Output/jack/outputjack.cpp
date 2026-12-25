@@ -47,7 +47,7 @@ OutputJACK::~OutputJACK()
     uninitialize();
 }
 
-bool OutputJACK::initialize(quint32 freq, ChannelMap map, Qmmp::AudioFormat format)
+bool OutputJACK::initialize(quint32 freq, const ChannelMap &map, Qmmp::AudioFormat format)
 {
     qCDebug(plugin, "initialize");
     int bits = 0;

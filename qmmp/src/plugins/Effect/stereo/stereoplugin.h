@@ -34,7 +34,7 @@ public:
     virtual ~StereoPlugin();
 
     void applyEffect(Buffer *b) override;
-    void configure(quint32 freq, ChannelMap map) override;
+    void configure(quint32 freq, const ChannelMap &map) override;
     void setIntensity(double level);
     static StereoPlugin* instance();
 

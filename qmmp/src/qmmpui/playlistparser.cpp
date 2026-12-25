@@ -122,7 +122,7 @@ PlayListFormat *PlayListParser::findByUrl(const QUrl &url)
     return findByPath(path);
 }
 
-void PlayListParser::savePlayList(QList<PlayListTrack *> tracks, const QString &f_name)
+void PlayListParser::savePlayList(const QList<PlayListTrack *> &tracks, const QString &f_name)
 {
     if(tracks.isEmpty())
         return;

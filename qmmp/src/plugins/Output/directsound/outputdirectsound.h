@@ -41,7 +41,7 @@ public:
     OutputDirectSound();
     ~OutputDirectSound();
 
-    bool initialize(quint32, ChannelMap map,  Qmmp::AudioFormat format) override;
+    bool initialize(quint32, const ChannelMap &map,  Qmmp::AudioFormat format) override;
 
     //output api
     qint64 latency() override;

@@ -21,7 +21,7 @@
 #include "qmmp.h"
 #include "channelconverter_p.h"
 
-ChannelConverter::ChannelConverter(ChannelMap out_map)
+ChannelConverter::ChannelConverter(const ChannelMap &out_map)
 {
     m_out_map = out_map;
 }
@@ -35,7 +35,7 @@ ChannelConverter::~ChannelConverter()
     }
 }
 
-void ChannelConverter::configure(quint32 srate, ChannelMap in_map)
+void ChannelConverter::configure(quint32 srate, const ChannelMap &in_map)
 {
     Effect::configure(srate, m_out_map);
 

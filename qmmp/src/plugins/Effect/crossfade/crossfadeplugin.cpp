@@ -100,7 +100,7 @@ void CrossfadePlugin::applyEffect(Buffer *b)
     return;
 }
 
-void CrossfadePlugin::configure(quint32 freq, ChannelMap map)
+void CrossfadePlugin::configure(quint32 freq, const ChannelMap &map)
 {
     Effect::configure(freq, map);
 }

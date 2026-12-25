@@ -38,7 +38,7 @@ public:
     OutputQtMultimedia();
     ~OutputQtMultimedia();
 
-    virtual bool initialize(quint32, ChannelMap map, Qmmp::AudioFormat format) override;
+    virtual bool initialize(quint32, const ChannelMap &map, Qmmp::AudioFormat format) override;
     virtual qint64 latency() override;
     virtual qint64 writeAudio(unsigned char *data, qint64 maxSize) override;
     virtual void drain() override;

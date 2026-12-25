@@ -32,7 +32,7 @@ public:
     explicit ShoutOutput(ShoutClient *m);
     ~ShoutOutput();
 
-    bool initialize(quint32 freq, ChannelMap map, Qmmp::AudioFormat) override;
+    bool initialize(quint32 freq, const ChannelMap &map, Qmmp::AudioFormat) override;
     qint64 latency() override;
     qint64 writeAudio(unsigned char *data, qint64 maxSize) override;
     void drain() override;

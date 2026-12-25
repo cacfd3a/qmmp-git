@@ -29,9 +29,9 @@
 class ChannelConverter : public Effect
 {
 public:
-    ChannelConverter(ChannelMap out_map);
+    ChannelConverter(const ChannelMap &out_map);
     ~ChannelConverter();
-    void configure(quint32 srate, ChannelMap in_map) override;
+    void configure(quint32 srate, const ChannelMap &in_map) override;
     void applyEffect(Buffer *b) override;
 
 private:

@@ -55,7 +55,7 @@ public:
      * \param srate Sample rate.
      * \param map Map of channels.
      */
-    virtual void configure(quint32 srate, ChannelMap map);
+    virtual void configure(quint32 srate, const ChannelMap &map);
     /*!
      * Returns samplerate.
      */

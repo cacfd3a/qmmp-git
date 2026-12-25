@@ -29,7 +29,7 @@ Dithering::Dithering() : Effect()
     clearHistory();
 }
 
-void Dithering::configure(quint32 srate, ChannelMap map)
+void Dithering::configure(quint32 srate, const ChannelMap &map)
 {
     m_chan = map.count();
     m_required = false;

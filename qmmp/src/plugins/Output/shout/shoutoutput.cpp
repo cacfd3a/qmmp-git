@@ -48,7 +48,7 @@ ShoutOutput::~ShoutOutput()
     }
 }
 
-bool ShoutOutput::initialize(quint32 freq, ChannelMap map, Qmmp::AudioFormat)
+bool ShoutOutput::initialize(quint32 freq, const ChannelMap &map, Qmmp::AudioFormat)
 {
     QSettings settings;
     float quality = settings.value(u"Shout/vorbis_quality"_s, 0.8).toFloat();

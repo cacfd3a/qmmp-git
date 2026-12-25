@@ -63,7 +63,7 @@ void StereoPlugin::applyEffect(Buffer *b)
     m_mutex.unlock();
 }
 
-void StereoPlugin::configure(quint32 freq, ChannelMap map)
+void StereoPlugin::configure(quint32 freq, const ChannelMap &map)
 {
     m_chan = map.count();
     Effect::configure(freq, map);

@@ -54,7 +54,7 @@ public:
 Output::Output() : d_ptr(new OutputPrivate)
 {}
 
-void Output::configure(quint32 freq, ChannelMap map, Qmmp::AudioFormat format)
+void Output::configure(quint32 freq, const ChannelMap &map, Qmmp::AudioFormat format)
 {
     Q_D(Output);
     d->frequency = freq;

@@ -33,7 +33,7 @@ public:
     FileWriterPlugin();
     virtual ~FileWriterPlugin();
 
-    void configure(quint32 srate, ChannelMap map) override;
+    void configure(quint32 srate, const ChannelMap &map) override;
     void applyEffect(Buffer *b) override;
 
 private:
