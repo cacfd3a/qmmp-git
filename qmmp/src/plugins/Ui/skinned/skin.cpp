@@ -491,7 +491,7 @@ void Skin::loadPlayList()
     m_pl_parts[PL_TFILL1_A] = pixmap->copy(127,0,25,20);
     m_pl_parts[PL_TFILL1_I] = pixmap->copy(127,21,25,20);
 
-    //m_pl_parts[PL_TFILL2_A] = pixmap->copy();//FIXME: Ã¯Â¿Â½Ã¯Â¿Â½Ã¯Â¿Â½Ã¯Â¿Â½Ã¯Â¿Â½
+    //m_pl_parts[PL_TFILL2_A] = pixmap->copy();//FIXME:
     //m_pl_parts[PL_TFILL2_I] = pixmap->copy();
 
     m_pl_parts[PL_LFILL] = pixmap->copy(0,42,12,29);
