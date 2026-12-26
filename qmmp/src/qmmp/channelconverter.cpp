@@ -28,16 +28,13 @@ ChannelConverter::ChannelConverter(const ChannelMap &out_map)
 
 ChannelConverter::~ChannelConverter()
 {
-    if(m_tmp_buf)
-    {
-        delete [] m_tmp_buf;
-        m_tmp_buf = nullptr;
-    }
+    delete [] m_tmp_buf;
 }
 
 void ChannelConverter::configure(quint32 srate, const ChannelMap &in_map)
 {
     Effect::configure(srate, m_out_map);
+    delete [] m_tmp_buf;
 
     if((m_disabled = (in_map == m_out_map)))
         return;
