@@ -21,6 +21,7 @@
 #include <QStringList>
 #include <QDir>
 #include <QSettings>
+#include <QCoreApplication>
 #include <stdint.h>
 #include <stdlib.h>
 #include <qmmp/qmmpsettings.h>
@@ -29,13 +30,13 @@
 #include <qmmp/inputsource.h>
 #include <qmmp/qmmptextcodec.h>
 #include "httpinputsource.h"
+#include "qcoreapplication.h"
 #include "httpstreamreader.h"
 
 #define MAX_BUFFER_SIZE 150000000UL //bytes
 
 //curl callbacks
-static size_t curl_write_data(void *data, size_t size, size_t nmemb,
-                              void *pointer)
+size_t HttpStreamReader::curl_write_data(void *data, size_t size, size_t nmemb, void *pointer)
 {
     HttpStreamReader *dl = static_cast<HttpStreamReader *>(pointer);
     dl->mutex()->lock();
@@ -74,8 +75,7 @@ static size_t curl_write_data(void *data, size_t size, size_t nmemb,
     return data_size;
 }
 
-static size_t curl_header(void *data, size_t size, size_t nmemb,
-                          void *pointer)
+size_t HttpStreamReader::curl_header(void *data, size_t size, size_t nmemb, void *pointer)
 {
     HttpStreamReader *dl = static_cast<HttpStreamReader *>(pointer);
     dl->mutex()->lock ();
@@ -124,7 +124,7 @@ static size_t curl_header(void *data, size_t size, size_t nmemb,
     return data_size;
 }
 
-int curl_progress(void *pointer, curl_off_t dltotal, curl_off_t dlnow, curl_off_t ultotal, curl_off_t ulnow)
+int HttpStreamReader::curl_progress(void *pointer, curl_off_t dltotal, curl_off_t dlnow, curl_off_t ultotal, curl_off_t ulnow)
 {
     Q_UNUSED(dltotal);
     Q_UNUSED(dlnow);
@@ -213,7 +213,7 @@ bool HttpStreamReader::open(OpenMode mode)
     return false;
 }
 
-bool HttpStreamReader::seek (qint64 pos)
+bool HttpStreamReader::seek(qint64 pos)
 {
     Q_UNUSED(pos);
     return false;
