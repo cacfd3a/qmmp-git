@@ -139,11 +139,14 @@ int HttpStreamReader::curl_progress(void *pointer, curl_off_t dltotal, curl_off_
     return 0;
 }
 
+int HttpStreamReader::m_curlRefCounter = 0;
+
 HttpStreamReader::HttpStreamReader(const QString &url, HTTPInputSource *parent) : QIODevice(parent),
     m_url(url),
     m_parent(parent)
 {
-    curl_global_init(CURL_GLOBAL_ALL);
+    if (m_curlRefCounter++ == 0)
+        curl_global_init(CURL_GLOBAL_ALL);
     m_thread = new DownloadThread(this);
     QSettings settings;
     settings.beginGroup("HTTP"_L1);
@@ -166,7 +169,6 @@ HttpStreamReader::HttpStreamReader(const QString &url, HTTPInputSource *parent) 
 HttpStreamReader::~HttpStreamReader()
 {
     abort();
-    curl_global_cleanup();
     m_stream.aborted = true;
     m_stream.buf_fill = 0;
     m_stream.buf_size = 0;
@@ -179,6 +181,9 @@ HttpStreamReader::~HttpStreamReader()
         enca_analyser_free(m_analyser);
 #endif
     delete m_codec;
+
+    if (--m_curlRefCounter == 0)
+        curl_global_cleanup();
 }
 
 bool HttpStreamReader::atEnd() const
