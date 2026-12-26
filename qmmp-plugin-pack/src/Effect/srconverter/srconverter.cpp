@@ -73,7 +73,7 @@ void SRConverter::applyEffect(Buffer *b)
     }
 }
 
-void SRConverter::configure(quint32 freq, ChannelMap map)
+void SRConverter::configure(quint32 freq, const ChannelMap &map)
 {
     freeSRC();
     if(freq != m_overSamplingFs)
