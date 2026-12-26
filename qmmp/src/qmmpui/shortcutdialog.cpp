@@ -67,12 +67,12 @@ void ShortcutDialog::keyPressEvent(QKeyEvent *event)
     case Qt::Key_unknown:
         d->keyLineEdit->clear();
         d->key = QKeySequence();
-        QWidget::keyPressEvent(event);
+        QDialog::keyPressEvent(event);
         return;
     }
     d->key = QKeySequence(event->keyCombination());
     d->keyLineEdit->setText(d->key.toString(QKeySequence::NativeText));
-    QWidget::keyPressEvent(event);
+    QDialog::keyPressEvent(event);
 }
 
 void ShortcutDialog::showEvent(QShowEvent *event)
