@@ -291,7 +291,7 @@ void HttpStreamReader::abort()
 {
     m_mutex.lock();
     m_ready = false;
-    if(m_stream.aborted)
+    if(!m_handle)
     {
         m_mutex.unlock();
         return;
