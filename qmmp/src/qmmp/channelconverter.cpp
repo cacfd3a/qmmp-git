@@ -67,7 +67,8 @@ void ChannelConverter::configure(quint32 srate, const ChannelMap &in_map)
         m_reorder_array[1] = 0;
     }
 
-    qCDebug(core) << "{%s} ==> {%s}; {%s}" << in_map.toString() << m_out_map.toString() << reorderStringList.join(QLatin1Char(','));
+    qCDebug(core, "{%s} ==> {%s}; {%s}", qPrintable(in_map.toString()), qPrintable(m_out_map.toString()),
+            qPrintable(reorderStringList.join(QLatin1Char(','))));
 }
 
 void ChannelConverter::applyEffect(Buffer *b)
