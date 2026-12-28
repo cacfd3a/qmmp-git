@@ -181,9 +181,7 @@ qint64 ShoutOutput::writeAudio(unsigned char *data, qint64 maxSize)
         if(!m_client->open())
             return -1;
 
-        ogg_stream_reset(&m_os);
-        ogg_stream_init(&m_os, QRandomGenerator::system()->generate());
-
+        ogg_stream_reset_serialno(&m_os, QRandomGenerator::system()->generate());
         sendHeader();
     }
 
