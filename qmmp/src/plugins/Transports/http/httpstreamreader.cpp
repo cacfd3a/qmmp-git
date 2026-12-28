@@ -30,7 +30,6 @@
 #include <qmmp/inputsource.h>
 #include <qmmp/qmmptextcodec.h>
 #include "httpinputsource.h"
-#include "qcoreapplication.h"
 #include "httpstreamreader.h"
 
 #define MAX_BUFFER_SIZE 150000000UL //bytes

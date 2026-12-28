@@ -5,8 +5,8 @@
 //
 #include <QStringList>
 #include <QDir>
+#include <QCoreApplication>
 #include "audioparameters.h"
-#include "qcoreapplication.h"
 #include "qmmp.h"
 #include "qmmpplugincache_p.h"
 #include "output.h"

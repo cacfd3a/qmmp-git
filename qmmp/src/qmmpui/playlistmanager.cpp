@@ -26,7 +26,7 @@
 #include <QSettings>
 #include <QSaveFile>
 #include <QMap>
-#include "qcoreapplication.h"
+#include <QCoreApplication>
 #include "qmmpuisettings.h"
 #include "playlistmanager.h"
 
