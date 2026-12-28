@@ -68,6 +68,7 @@ public:
     static void setup();
 
 private:
+    static void destroy();
     static QWinEventFilter *instance;
     QWindow *findWindow(HWND);
     UINT tbButtonCreatedMsgId;

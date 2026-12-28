@@ -50,7 +50,7 @@ void FileLoader::insertPlayList(const QString &fmt, const QByteArray &contents, 
 {
     QList<PlayListTrack *> tracks = PlayListParser::loadPlaylist(fmt, contents);
 
-    while (!tracks.isEmpty() && !m_finished)
+    while (!tracks.isEmpty() && !isInterruptionRequested())
     {
         PlayListTrack *t = tracks.takeFirst();
         QList<TrackInfo> infoList = MetaDataManager::instance()->createPlayList(t->path(), m_parts);
@@ -78,7 +78,7 @@ void FileLoader::insertPlayList(const QString &path, PlayListTrack *before)
     if(m_readMetaDataForPlayLists)
     {
         QList<PlayListTrack *> tmp;
-        while(!tracks.isEmpty() && !m_finished)
+        while(!tracks.isEmpty() && !isInterruptionRequested())
         {
             PlayListTrack *t = tracks.takeFirst();
             QList<TrackInfo> infoList = MetaDataManager::instance()->createPlayList(t->path(), m_parts);
@@ -98,7 +98,7 @@ void FileLoader::insertPlayList(const QString &path, PlayListTrack *before)
                 tmp.clear();
             }
         }
-        if(!tmp.isEmpty() && !m_finished)
+        if(!tmp.isEmpty() && !isInterruptionRequested())
         {
             emit newTracksToInsert(before, tmp);
             tmp.clear();
@@ -140,7 +140,7 @@ void FileLoader::insertPlayList(const QString &path, PlayListTrack *before)
 
             ++it;
         }
-        if(!m_finished && !tracks.isEmpty())
+        if(!isInterruptionRequested() && !tracks.isEmpty())
         {
             emit newTracksToInsert(before, tracks);
             tracks.clear();
@@ -169,7 +169,7 @@ void FileLoader::addDirectory(const QString &s, PlayListTrack *before)
             ignoredPaths.unite(QSet<QString>(paths.cbegin(), paths.cend()));
         }
 
-        if(m_finished)
+        if(isInterruptionRequested())
         {
             qDeleteAll(tracks);
             tracks.clear();
@@ -199,14 +199,13 @@ void FileLoader::addDirectory(const QString &s, PlayListTrack *before)
     {
         QFileInfo fileInfo = l.at(i);
         addDirectory(fileInfo.absoluteFilePath (), before);
-        if(m_finished)
+        if(isInterruptionRequested())
             return;
     }
 }
 
 void FileLoader::run()
 {
-    m_finished = false;
     m_mutex.lock();
     if(m_tasks.isEmpty())
     {
@@ -215,7 +214,7 @@ void FileLoader::run()
     }
     m_mutex.unlock();
 
-    while(!m_finished)
+    while(!isInterruptionRequested())
     {
         m_mutex.lock();
         LoaderTask i = m_tasks.dequeue();
@@ -319,7 +318,7 @@ void FileLoader::insert(PlayListTrack *before, const QStringList &paths)
 
 void FileLoader::finish()
 {
-    m_finished = true;
+    requestInterruption();
     wait();
     m_tasks.clear();
 }

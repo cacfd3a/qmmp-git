@@ -156,6 +156,10 @@ private:
                         models.last()->addTracks(tracks);
                         models.last()->setCurrent(tracks.at(qBound(0, current, tracks.count() - 1)));
                     }
+                    else
+                    {
+                        qDeleteAll(tracks);
+                    }
                     tracks.clear();
                     current = 0;
                     models << new PlayListModel(value, q);

@@ -298,7 +298,13 @@ int
 InitGainAnalysis (GainHandle_t **handle, long samplefreq )
 {
     *handle = malloc(sizeof(GainHandle_t));
-    if (!(*handle) || ResetSampleFrequency(*handle, samplefreq) != INIT_GAIN_ANALYSIS_OK) {
+    if (!(*handle)) {
+        return INIT_GAIN_ANALYSIS_ERROR;
+    }
+
+    if (ResetSampleFrequency(*handle, samplefreq) != INIT_GAIN_ANALYSIS_OK) {
+        free(*handle);
+        *handle = NULL;
         return INIT_GAIN_ANALYSIS_ERROR;
     }
 

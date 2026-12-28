@@ -1374,7 +1374,7 @@ JACK_CloseDevice(jack_driver_t * drv)
 
     /* free up the port strings */
     TRACE("freeing up %d port strings\n", drv->jack_port_name_count);
-    if(drv->jack_port_name_count > 1)
+    if(drv->jack_port_name_count > 0)
     {
       for(i = 0; i < drv->jack_port_name_count; i++)
         free(drv->jack_port_name[i]);

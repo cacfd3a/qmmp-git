@@ -92,6 +92,18 @@ public:
                     }
                 }
             }
+            qAddPostRoutine(VisualPrivate::cleanup);
+        }
+    }
+
+    static void cleanup()
+    {
+        if(factories)
+        {
+            qDeleteAll(visualMap);
+            qDeleteAll(*factories);
+            delete factories;
+            delete files;
         }
     }
 

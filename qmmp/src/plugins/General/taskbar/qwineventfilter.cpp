@@ -117,6 +117,15 @@ void QWinEventFilter::setup()
     if(!instance) {
         instance = new QWinEventFilter;
         qApp->installNativeEventFilter(instance);
+        qAddPostRoutine(&QWinEventFilter::destroy);
+    }
+}
+
+void QWinEventFilter::destroy()
+{
+    if(instance) {
+        qApp->removeNativeEventFilter(instance);
+        delete instance;
     }
 }
 
