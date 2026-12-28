@@ -398,8 +398,8 @@ void HttpStreamReader::run()
         QIODevice::close();
     }
 
-    curl_easy_cleanup(http200_aliases);
-    curl_easy_cleanup(http_headers);
+    curl_slist_free_all(http200_aliases);
+    curl_slist_free_all(http_headers);
 }
 
 qint64 HttpStreamReader::readBuffer(char* data, qint64 maxlen)
