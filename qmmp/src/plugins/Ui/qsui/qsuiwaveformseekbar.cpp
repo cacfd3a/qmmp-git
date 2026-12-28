@@ -360,6 +360,9 @@ QSUiWaveformScanner::~QSUiWaveformScanner()
 
 bool QSUiWaveformScanner::scan(const QString &path)
 {
+    //removing previous objects, just in case
+    stop();
+
     //skip streams
     if(path.contains(u"://"_s) && InputSource::findByUrl(path))
         return false;
@@ -431,17 +434,11 @@ void QSUiWaveformScanner::stop()
         wait();
     }
 
-    if(m_decoder)
-    {
-        delete m_decoder;
-        m_decoder = nullptr;
-    }
+    delete m_decoder;
+    m_decoder = nullptr;
 
-    if(m_input)
-    {
-        delete m_input;
-        m_input = nullptr;
-    }
+    delete m_input;
+    m_input = nullptr;
 }
 
 QList<int> QSUiWaveformScanner::data() const
