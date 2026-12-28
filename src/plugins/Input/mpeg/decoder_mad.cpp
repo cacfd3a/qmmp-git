@@ -255,7 +255,7 @@ bool DecoderMAD::findHeader()
             if (m_stream.next_frame)
             {
                 remaining = m_stream.bufend - m_stream.next_frame;
-                memmove (m_input_buf, m_stream.next_frame, remaining);
+                memmove(m_input_buf, m_stream.next_frame, remaining);
             }
 
             m_input_bytes = input()->read(m_input_buf + remaining, INPUT_BUFFER_SIZE - remaining);
@@ -263,7 +263,7 @@ bool DecoderMAD::findHeader()
             if (m_input_bytes <= 0)
                 break;
 
-            mad_stream_buffer(&m_stream, (unsigned char *) m_input_buf + remaining, m_input_bytes);
+            mad_stream_buffer(&m_stream, (unsigned char *) m_input_buf, m_input_bytes);
             m_stream.error = MAD_ERROR_NONE;
         }
 
