@@ -158,7 +158,7 @@ void CueParser::loadData(const QByteArray &data, QmmpTextCodec *codec)
         }
         else if(words[0] == "INDEX"_L1 && words[1] == "01"_L1)
         {
-            if(d->m_tracks.isEmpty())
+            if(d->m_tracks.isEmpty() || words.size() < 3)
                 continue;
             d->m_tracks.last()->offset = d->getLength(words[2]);
             d->m_tracks.last()->file = file;
@@ -347,7 +347,10 @@ void CueParser::setMetaData(int track, Qmmp::MetaData key, const QVariant &value
 {
     Q_D(CueParser);
     if(track < 1 || track > d->m_tracks.count())
+    {
         qCWarning(core, "invalid track number: %d", track);
+        return;
+    }
 
     d->m_tracks.at(track - 1)->info.setValue(key, value);
 }
