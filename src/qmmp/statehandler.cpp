@@ -189,7 +189,7 @@ void StateHandler::dispatch(Qmmp::State state)
             u"Playing"_s, u"Paused"_s, u"Stopped"_s, u"Buffering"_s, u"NormalError"_s, u"FatalError"_s
         };
         qCDebug(core) << "Current state:" << states.at(state) <<  "; previous state:" << states.at(d->m_state);
-        Qmmp::State prevState = state;
+        Qmmp::State prevState = d->m_state;
         d->m_state = state;
         qApp->postEvent(parent(), new StateChangedEvent(d->m_state, prevState));
     }
