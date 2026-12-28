@@ -94,9 +94,9 @@ bool Converter::prepare(const QString &url, int row, const QVariantHash &preset)
     if(factory->properties().noInput && source->ioDevice())
         source->ioDevice()->close();
     Decoder *decoder = factory->create(source->path(), source->ioDevice());
-    if(!decoder->initialize())
+    if(!decoder->initialize() || decoder->totalTime() <= 0)
     {
-        qCWarning(plugin, "invalid file format");
+        qCWarning(plugin, "invalid or unsupported file format");
         source->deleteLater();
         delete decoder;
         return false;
@@ -104,8 +104,6 @@ bool Converter::prepare(const QString &url, int row, const QVariantHash &preset)
     m_decoder = decoder;
     m_input = source;
     m_preset = preset;
-    if(!decoder->totalTime())
-        source->setOffset(-1);
     m_user_stop = false;
     return true;
 }
