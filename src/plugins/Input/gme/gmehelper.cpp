@@ -42,9 +42,7 @@ GmeHelper::~GmeHelper()
 
 Music_Emu *GmeHelper::load(const QString &url, int sample_rate)
 {
-    if(m_emu)
-        gme_delete(m_emu);
-    m_emu = nullptr;
+    unload();
     QString path = url.contains(u"://"_s) ? TrackInfo::pathFromUrl(url) : url;
     const char *err = nullptr;
     gme_type_t file_type;
@@ -73,6 +71,13 @@ Music_Emu *GmeHelper::load(const QString &url, int sample_rate)
     gme_load_m3u(m_emu, qPrintable(m3u_path));
     m_path = path;
     return m_emu;
+}
+
+void GmeHelper::unload()
+{
+    if(m_emu)
+        gme_delete(m_emu);
+    m_emu = nullptr;
 }
 
 QList<TrackInfo> GmeHelper::createPlayList(TrackInfo::Parts parts)
