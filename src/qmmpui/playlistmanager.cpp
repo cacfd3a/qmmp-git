@@ -66,7 +66,7 @@ private:
         QSaveFile plFile(plFilePath);
         if(!plFile.open(QIODevice::WriteOnly))
         {
-            qCDebug(core) << "error: %s" << plFile.errorString();
+            qCDebug(core) << "error:" << plFile.errorString();
             return;
         }
         plFile.write(QStringLiteral("current_playlist=%1\n").arg(models.indexOf(currentPlayList)).toUtf8());
