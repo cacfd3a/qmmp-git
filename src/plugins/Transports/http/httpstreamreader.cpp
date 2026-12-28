@@ -21,6 +21,7 @@
 #include <QStringList>
 #include <QDir>
 #include <QSettings>
+#include <QCoreApplication>
 #include <stdint.h>
 #include <stdlib.h>
 #include <qmmp/qmmpsettings.h>
@@ -29,13 +30,13 @@
 #include <qmmp/inputsource.h>
 #include <qmmp/qmmptextcodec.h>
 #include "httpinputsource.h"
+#include "qcoreapplication.h"
 #include "httpstreamreader.h"
 
 #define MAX_BUFFER_SIZE 150000000UL //bytes
 
 //curl callbacks
-static size_t curl_write_data(void *data, size_t size, size_t nmemb,
-                              void *pointer)
+size_t HttpStreamReader::curl_write_data(void *data, size_t size, size_t nmemb, void *pointer)
 {
     HttpStreamReader *dl = static_cast<HttpStreamReader *>(pointer);
     dl->mutex()->lock();
@@ -74,13 +75,12 @@ static size_t curl_write_data(void *data, size_t size, size_t nmemb,
     return data_size;
 }
 
-static size_t curl_header(void *data, size_t size, size_t nmemb,
-                          void *pointer)
+size_t HttpStreamReader::curl_header(void *data, size_t size, size_t nmemb, void *pointer)
 {
     HttpStreamReader *dl = static_cast<HttpStreamReader *>(pointer);
     dl->mutex()->lock ();
     size_t data_size = size * nmemb;
-    if (data_size < 3)
+    if(data_size < 3)
     {
         dl->mutex()->unlock();
         return data_size;
@@ -89,12 +89,12 @@ static size_t curl_header(void *data, size_t size, size_t nmemb,
     //qCDebug(plugin, "header received: %s", (char*) data);
     QByteArray header((char *) data, data_size);
     header = header.trimmed ();
-    if (header.left(4).contains("HTTP"))
+    if(header.left(4).contains("HTTP"))
     {
         qCDebug(plugin, "header received");
         //TODO open metadata socket
     }
-    else if (header.left(4).contains("ICY"))
+    else if(header.left(4).contains("ICY"))
     {
         qCDebug(plugin, "shoutcast header received");
         //dl->stream()->icy_meta_data = true;
@@ -106,7 +106,7 @@ static size_t curl_header(void *data, size_t size, size_t nmemb,
         dl->stream()->header.insert(key, value);
         qCDebug(plugin, "key=%s, value=%s",qPrintable(key), value.constData());
 
-        if (key == "icy-metaint"_L1)
+        if(key == "icy-metaint"_L1)
         {
             dl->stream()->icy_metaint = value.toInt();
             dl->stream()->icy_meta_data = true;
@@ -124,7 +124,7 @@ static size_t curl_header(void *data, size_t size, size_t nmemb,
     return data_size;
 }
 
-int curl_progress(void *pointer, curl_off_t dltotal, curl_off_t dlnow, curl_off_t ultotal, curl_off_t ulnow)
+int HttpStreamReader::curl_progress(void *pointer, curl_off_t dltotal, curl_off_t dlnow, curl_off_t ultotal, curl_off_t ulnow)
 {
     Q_UNUSED(dltotal);
     Q_UNUSED(dlnow);
@@ -134,16 +134,19 @@ int curl_progress(void *pointer, curl_off_t dltotal, curl_off_t dlnow, curl_off_
     dl->mutex()->lock ();
     bool aborted = dl->stream()->aborted;
     dl->mutex()->unlock();
-    if (aborted)
+    if(aborted)
         return -1;
     return 0;
 }
+
+int HttpStreamReader::m_curlRefCounter = 0;
 
 HttpStreamReader::HttpStreamReader(const QString &url, HTTPInputSource *parent) : QIODevice(parent),
     m_url(url),
     m_parent(parent)
 {
-    curl_global_init(CURL_GLOBAL_ALL);
+    if (m_curlRefCounter++ == 0)
+        curl_global_init(CURL_GLOBAL_ALL);
     m_thread = new DownloadThread(this);
     QSettings settings;
     settings.beginGroup("HTTP"_L1);
@@ -166,11 +169,10 @@ HttpStreamReader::HttpStreamReader(const QString &url, HTTPInputSource *parent) 
 HttpStreamReader::~HttpStreamReader()
 {
     abort();
-    curl_global_cleanup();
     m_stream.aborted = true;
     m_stream.buf_fill = 0;
     m_stream.buf_size = 0;
-    if (m_stream.buf)
+    if(m_stream.buf)
         free(m_stream.buf);
 
     m_stream.buf = nullptr;
@@ -179,6 +181,9 @@ HttpStreamReader::~HttpStreamReader()
         enca_analyser_free(m_analyser);
 #endif
     delete m_codec;
+
+    if (--m_curlRefCounter == 0)
+        curl_global_cleanup();
 }
 
 bool HttpStreamReader::atEnd() const
@@ -213,7 +218,7 @@ bool HttpStreamReader::open(OpenMode mode)
     return false;
 }
 
-bool HttpStreamReader::seek (qint64 pos)
+bool HttpStreamReader::seek(qint64 pos)
 {
     Q_UNUSED(pos);
     return false;
@@ -238,7 +243,7 @@ qint64 HttpStreamReader::readData(char* data, qint64 maxlen)
         m_mutex.unlock();
         return 0;
     }
-    if (m_stream.icy_metaint == 0)
+    if(m_stream.icy_metaint == 0)
         len = readBuffer(data, maxlen);
     else
     {
@@ -249,7 +254,7 @@ qint64 HttpStreamReader::readData(char* data, qint64 maxlen)
             qint64 res = readBuffer(data + nread, to_read);
             nread += res;
             m_metacount += res;
-            if (m_metacount == m_stream.icy_metaint)
+            if(m_metacount == m_stream.icy_metaint)
             {
                 m_metacount = 0;
                 m_mutex.unlock();
@@ -277,7 +282,7 @@ QMutex *HttpStreamReader::mutex()
 
 QString HttpStreamReader::contentType()
 {
-    if (m_stream.header.contains(u"content-type"_s))
+    if(m_stream.header.contains(u"content-type"_s))
         return QString::fromLatin1(m_stream.header.value(u"content-type"_s)).toLower();
     return QString();
 }
@@ -295,7 +300,7 @@ void HttpStreamReader::abort()
     m_mutex.unlock();
     if(m_thread->isRunning())
         m_thread->wait();
-    if (m_handle)
+    if(m_handle)
     {
         curl_easy_cleanup(m_handle);
         m_handle = nullptr;
@@ -315,7 +320,7 @@ void HttpStreamReader::run()
     memset(errorBuffer, 0, sizeof(errorBuffer));
     m_handle = curl_easy_init();
     //proxy
-    if (QmmpSettings::instance()->isProxyEnabled())
+    if(QmmpSettings::instance()->isProxyEnabled())
     {
         curl_easy_setopt(m_handle, CURLOPT_PROXY, QStringLiteral("%1:%2").arg(QmmpSettings::instance()->proxy().host())
                                                   .arg(QmmpSettings::instance()->proxy().port()).toLatin1().constData());
@@ -328,7 +333,7 @@ void HttpStreamReader::run()
         curl_easy_setopt(m_handle, CURLOPT_NOPROXY, "*");
     }
 
-    if (QmmpSettings::instance()->useProxyAuth())
+    if(QmmpSettings::instance()->useProxyAuth())
         curl_easy_setopt(m_handle, CURLOPT_PROXYUSERPWD, QStringLiteral("%1:%2").arg(QmmpSettings::instance()->proxy().userName())
                                                              .arg(QmmpSettings::instance()->proxy().password()).toLatin1().constData());
     // Set url to download
@@ -399,7 +404,7 @@ void HttpStreamReader::run()
 
 qint64 HttpStreamReader::readBuffer(char* data, qint64 maxlen)
 {
-    if (m_stream.buf_fill > 0 && !m_stream.aborted)
+    if(m_stream.buf_fill > 0 && !m_stream.aborted)
     {
         int len = qMin<qint64>(m_stream.buf_fill, maxlen);
         memcpy(data, m_stream.buf, len);
@@ -408,7 +413,7 @@ qint64 HttpStreamReader::readBuffer(char* data, qint64 maxlen)
         return len;
     }
 
-    if (m_stream.aborted)
+    if(m_stream.aborted)
         return -1;
 
     return 0;
@@ -466,7 +471,7 @@ void HttpStreamReader::readICYMetaData()
         m_mutex.lock();
     }
     readBuffer((char *)&packet_size, 1);
-    if (packet_size != 0)
+    if(packet_size != 0)
     {
         size_t size = packet_size * 16;
         char *packet = new char[size];
@@ -477,6 +482,7 @@ void HttpStreamReader::readICYMetaData()
             m_mutex.lock();
         }
         qint64 l = readBuffer(packet, size);
+        packet[size - 1] = 0; //set terminating null if missing
         qCDebug(plugin, "ICY metadata: %s", packet);
         parseICYMetaData(packet, l);
         delete [] packet;
@@ -505,18 +511,18 @@ void HttpStreamReader::parseICYMetaData(char *data, qint64 size)
     const QStringList list(str.split(QLatin1Char(';'), Qt::SkipEmptyParts));
     for(QString line : std::as_const(list))
     {
-        if (line.contains(u"StreamTitle="_s))
+        if(line.contains(u"StreamTitle="_s))
         {
             line = line.right(line.size() - line.indexOf(QLatin1Char('=')) - 1).trimmed();
             m_title = line.remove(QLatin1Char('\''));
             QMap<Qmmp::MetaData, QString> metaData;
-            if (!m_title.isEmpty())
+            if(!m_title.isEmpty())
             {
                 QStringList l = m_title.split(u" - "_s);
                 if(l.count() > 1)
                 {
                     metaData.insert(Qmmp::ARTIST, l.at(0));
-                    metaData.insert(Qmmp::TITLE, l.at(1));
+                    metaData.insert(Qmmp::TITLE, l.mid(1).join(u" - "_s));
                 }
                 else
                     metaData.insert(Qmmp::TITLE, m_title);

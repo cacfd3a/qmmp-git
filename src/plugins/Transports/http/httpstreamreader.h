@@ -115,6 +115,10 @@ private:
 #ifdef WITH_ENCA
     EncaAnalyser m_analyser = nullptr;
 #endif
+    static size_t curl_write_data(void *data, size_t size, size_t nmemb, void *pointer);
+    static size_t curl_header(void *data, size_t size, size_t nmemb, void *pointer);
+    static int curl_progress(void *pointer, curl_off_t dltotal, curl_off_t dlnow, curl_off_t ultotal, curl_off_t ulnow);
+    static int m_curlRefCounter;
 };
 
 class DownloadThread : public QThread
