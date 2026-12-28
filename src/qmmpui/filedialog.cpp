@@ -21,12 +21,12 @@
 #include <QFile>
 #include <QSettings>
 #include <QPluginLoader>
+#include <QCoreApplication>
 #include <QMetaObject>
 #include <QDir>
 #include <QFileInfo>
 #include <algorithm>
 #include <qmmp/qmmp.h>
-#include "qcoreapplication.h"
 #include "qmmpuiplugincache_p.h"
 #include "filedialog.h"
 #include "qtfiledialog_p.h"

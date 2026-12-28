@@ -20,8 +20,8 @@
 
 #include <QFile>
 #include <QDir>
+#include <QCoreApplication>
 #include <algorithm>
-#include "qcoreapplication.h"
 #include "qmmpplugincache_p.h"
 #include "qmmp.h"
 #include "fileinputsource_p.h"
