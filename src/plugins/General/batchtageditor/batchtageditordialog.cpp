@@ -90,8 +90,14 @@ void BatchTagEditorDialog::accept()
             i++;
             QMetaObject::invokeMethod(&progressDialog, [&progressDialog,i] { progressDialog.setValue(i); });
             MetaDataModel *model = MetaDataManager::instance()->createMetaDataModel(path, false);
-            if(!model || model->isReadOnly() || model->tags().isEmpty())
+            if(!model)
                 continue;
+
+            if(model->isReadOnly() || model->tags().isEmpty())
+            {
+                delete model;
+                continue;
+            }
 
             for(TagModel *tag : model->tags())
             {

@@ -79,6 +79,7 @@ QList<TrackInfo> DecoderArchiveFactory::createPlayList(const QString &path, Trac
     if(archive_read_open_filename(a, archivePath.toLocal8Bit().constData(), 10240) != ARCHIVE_OK)
     {
         qCWarning(plugin, "DecoderArchiveFactory: unable to open archive; libarchive error: %s", archive_error_string(a));
+        archive_free(a);
         return list;
     }
 

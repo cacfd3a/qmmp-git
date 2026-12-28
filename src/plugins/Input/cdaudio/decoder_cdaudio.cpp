@@ -156,6 +156,13 @@ QList<CDATrack> DecoderCDAudio::generateTrackList(const QString &device, TrackIn
     }
 
     cdrom_drive_t *pcdrom_drive = cdio_cddap_identify_cdio(cdio, 1, nullptr); //create paranoya CD-ROM object
+    if(!pcdrom_drive)
+    {
+        qCWarning(plugin, "Unable to create paranoia CD-ROM drive object.");
+        cdio_destroy(cdio);
+        return tracks;
+    }
+
     //get first and last track numbers
     int first_track_number = cdio_get_first_track_num(pcdrom_drive->p_cdio);
     int last_track_number = cdio_get_last_track_num(pcdrom_drive->p_cdio);
@@ -164,7 +171,7 @@ QList<CDATrack> DecoderCDAudio::generateTrackList(const QString &device, TrackIn
     {
         qCWarning(plugin, "invalid first (last) track number.");
         cdio_destroy(cdio);
-        cdio = nullptr;
+        cdio_cddap_close_no_free_cdio(pcdrom_drive);
         return tracks;
     }
 #ifdef WITH_LIBCDDB
@@ -194,7 +201,7 @@ QList<CDATrack> DecoderCDAudio::generateTrackList(const QString &device, TrackIn
             qCWarning(plugin, "invalid stard(end) lsn for the track %d.", i);
             tracks.clear();
             cdio_destroy(cdio);
-            cdio = nullptr;
+            cdio_cddap_close_no_free_cdio(pcdrom_drive);
             return tracks;
         }
         //cd text
@@ -313,7 +320,7 @@ QList<CDATrack> DecoderCDAudio::generateTrackList(const QString &device, TrackIn
 #endif
 
     cdio_destroy(cdio);
-    cdio = nullptr;
+    cdio_cddap_close_no_free_cdio(pcdrom_drive);
     m_track_cache = tracks;
     return tracks;
 }

@@ -1067,6 +1067,11 @@ JACK_OpenDevice(jack_driver_t * drv)
   if(jack_activate(drv->client))
   {
     ERR("cannot activate client\n");
+#if JACK_CLOSE_HACK
+    JACK_CloseDevice(drv, TRUE);
+#else
+    JACK_CloseDevice(drv);
+#endif
     return ERR_OPENING_JACK;
   }
 
@@ -1601,6 +1606,10 @@ JACK_OpenEx(int *deviceID, unsigned int bits_per_channel,
   if(retval != ERR_SUCCESS)
   {
     TRACE("error opening jack device\n");
+    if(drv->pPlayPtr) jack_ringbuffer_free(drv->pPlayPtr);
+      drv->pPlayPtr = 0;
+    if(drv->pRecPtr) jack_ringbuffer_free(drv->pRecPtr);
+      drv->pRecPtr = 0;
     releaseDriver(drv);
     pthread_mutex_unlock(&device_mutex);
     return retval;

@@ -49,6 +49,7 @@ HttpSettingsDialog::HttpSettingsDialog(QWidget *parent) : QDialog(parent), m_ui(
     m_ui->autoCharsetCheckBox->setChecked(settings.value("use_enca"_L1, false).toBool());
     pos = m_ui->encaAnalyserComboBox->findText(settings.value("enca_lang"_L1, QString::fromLatin1(langs[n - 1])).toString());
     m_ui->encaAnalyserComboBox->setCurrentIndex(pos);
+    free(langs);
 #else
     m_ui->autoCharsetCheckBox->setEnabled(false);
 #endif

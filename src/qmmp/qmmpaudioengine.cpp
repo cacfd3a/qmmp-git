@@ -206,7 +206,10 @@ void QmmpAudioEngine::removeEffect(EffectFactory *factory)
         if(m_blockedEffects.contains(effect))
             qCDebug(core) << "restart is required";
         else
+        {
             m_effects.removeAll(effect);
+            delete effect;
+        }
         mutex()->unlock();
     }
 }
@@ -263,6 +266,7 @@ void QmmpAudioEngine::stop()
     reset();
     while(!m_effects.isEmpty()) //delete effects
         delete m_effects.takeFirst();
+    m_blockedEffects.clear();
     m_replayGain = nullptr;
     m_dithering = nullptr;
 }
@@ -642,6 +646,7 @@ void QmmpAudioEngine::prepareEffects(Decoder *d)
         {
             m_effects.removeAll(e);
             m_blockedEffects.removeAll(e);
+            delete e;
         }
     }
     m_replayGain = nullptr;

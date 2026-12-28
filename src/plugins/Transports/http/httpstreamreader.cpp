@@ -286,7 +286,7 @@ void HttpStreamReader::abort()
 {
     m_mutex.lock();
     m_ready = false;
-    if (m_stream.aborted)
+    if(!m_handle)
     {
         m_mutex.unlock();
         return;
@@ -317,10 +317,8 @@ void HttpStreamReader::run()
     //proxy
     if (QmmpSettings::instance()->isProxyEnabled())
     {
-        curl_easy_setopt(m_handle, CURLOPT_PROXY,
-                         strdup((QmmpSettings::instance()->proxy().host() + QLatin1Char(':') +
-                                 QString::number(QmmpSettings::instance()->proxy().port())).
-                                toLatin1().constData ()));
+        curl_easy_setopt(m_handle, CURLOPT_PROXY, QStringLiteral("%1:%2").arg(QmmpSettings::instance()->proxy().host())
+                                                  .arg(QmmpSettings::instance()->proxy().port()).toLatin1().constData());
 
         if(QmmpSettings::instance()->proxyType() == QmmpSettings::SOCKS5_PROXY)
             curl_easy_setopt(m_handle, CURLOPT_PROXYTYPE, CURLPROXY_SOCKS5);
@@ -331,13 +329,10 @@ void HttpStreamReader::run()
     }
 
     if (QmmpSettings::instance()->useProxyAuth())
-        curl_easy_setopt(m_handle, CURLOPT_PROXYUSERPWD,
-                         strdup((QmmpSettings::instance()->proxy().userName() + QLatin1Char(':') +
-                                 QmmpSettings::instance()->proxy().password()).
-                                toLatin1 ().constData ()));
-
+        curl_easy_setopt(m_handle, CURLOPT_PROXYUSERPWD, QStringLiteral("%1:%2").arg(QmmpSettings::instance()->proxy().userName())
+                                                             .arg(QmmpSettings::instance()->proxy().password()).toLatin1().constData());
     // Set url to download
-    curl_easy_setopt(m_handle, CURLOPT_URL, strdup(m_url.toLatin1().constData()));
+    curl_easy_setopt(m_handle, CURLOPT_URL, m_url.toLatin1().constData());
     // callback for wrting
     curl_easy_setopt(m_handle, CURLOPT_WRITEFUNCTION, curl_write_data);
     // Set destination file
@@ -361,7 +356,7 @@ void HttpStreamReader::run()
     curl_easy_setopt(m_handle, CURLOPT_FAILONERROR, 1);
     curl_easy_setopt(m_handle, CURLOPT_MAXREDIRS, 15);
     // user agent
-    curl_easy_setopt(m_handle, CURLOPT_USERAGENT, qPrintable(m_userAgent));
+    curl_easy_setopt(m_handle, CURLOPT_USERAGENT, m_userAgent.toLatin1().constData());
     curl_easy_setopt(m_handle, CURLOPT_HTTP_VERSION, CURL_HTTP_VERSION_1_1);
     // error message
     curl_easy_setopt(m_handle, CURLOPT_ERRORBUFFER, errorBuffer);
@@ -397,6 +392,9 @@ void HttpStreamReader::run()
         emit error();
         QIODevice::close();
     }
+
+    curl_slist_free_all(http200_aliases);
+    curl_slist_free_all(http_headers);
 }
 
 qint64 HttpStreamReader::readBuffer(char* data, qint64 maxlen)
