@@ -422,6 +422,10 @@ public:
                     uniquePaths.insert(track->path());
                     uniqueTracks << track;
                 }
+                else
+                {
+                    delete track;
+                }
             }
 
             if(before)
