@@ -179,6 +179,7 @@ void LADSPAHost::findModules(const QString &path)
             if(LADSPA_IS_INPLACE_BROKEN(descriptor->Properties))
             {
                 qCWarning(plugin, "plugin %s is ignored due to LADSPA_PROPERTY_INPLACE_BROKEN property", descriptor->Name);
+                ++k;
                 continue;
             }
             LADSPAPlugin *plugin = new LADSPAPlugin;
@@ -187,7 +188,7 @@ void LADSPAHost::findModules(const QString &path)
             plugin->unique_id = descriptor->UniqueID;
             plugin->desc = descriptor;
             m_plugins.append(plugin);
-            k++;
+            ++k;
         }
     }
 }
