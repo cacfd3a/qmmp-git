@@ -164,13 +164,13 @@ void FFmpegEngine::onStopRequest()
 
 void FFmpegEngine::run()
 {
-    AVPacket *pkt = av_packet_alloc();
     mutex()->lock();
     if(m_decoders.isEmpty())
     {
         mutex()->unlock ();
         return;
     }
+    AVPacket *pkt = av_packet_alloc();
     m_decoder = m_decoders.dequeue();
     m_seekTime = m_inputs.value(m_decoder)->offset(); //offset
     mutex()->unlock();
@@ -225,7 +225,7 @@ void FFmpegEngine::run()
                     continue;
                 }
 
-                *m_audioBuffer->get() = *pkt;
+                av_packet_move_ref(m_audioBuffer->get(), pkt);
                 m_audioBuffer->add();
                 m_audioBuffer->mutex()->unlock();
                 m_audioBuffer->cond()->wakeAll();
@@ -250,7 +250,7 @@ void FFmpegEngine::run()
                     continue;
                 }
 
-                *m_videoBuffer->get() = *pkt;
+                av_packet_move_ref(m_videoBuffer->get(), pkt);
                 m_videoBuffer->add();
                 m_videoBuffer->mutex()->unlock();
                 m_videoBuffer->cond()->wakeAll();
@@ -355,6 +355,8 @@ void FFmpegEngine::run()
     clearDecoders();
     if(m_finish && !m_user_stop)
         StateHandler::instance()->sendFinished();
+    av_packet_unref(pkt);
+    av_packet_free(&pkt);
     StateHandler::instance()->dispatch(Qmmp::Stopped);
     qCDebug(plugin) << "thread finished";
 }

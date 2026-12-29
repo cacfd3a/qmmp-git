@@ -107,7 +107,7 @@ void PacketBuffer::clear()
     m_done_index = 0;
     for(unsigned int i = 0; i < m_size; ++i)
     {
-        av_packet_unref(m_packets[m_done_index]);
+        av_packet_unref(m_packets[i]);
 #if (LIBAVCODEC_VERSION_INT < AV_VERSION_INT(58,133,100)) //ffmpeg 4.5
         av_init_packet(m_packets[i]);
 #endif

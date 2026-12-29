@@ -139,9 +139,9 @@ void AudioThread::run()
 
     StateHandler::instance()->dispatch(m_output->audioParameters());
 
-    while (!done)
+    while(!done)
     {
-        m_mutex.lock ();
+        m_mutex.lock();
         if(m_pause != m_prev_pause)
         {
             if(m_pause)
@@ -259,7 +259,11 @@ void AudioThread::run()
         }
     }
     m_buffer->cond()->wakeAll();
+    swr_free(&swr);
+    av_frame_unref(frame);
     av_frame_free(&frame);
+    av_frame_unref(oframe);
+    av_frame_free(&oframe);
     if(m_finish)
         m_output->drain();
     qCDebug(plugin) << "finished";
