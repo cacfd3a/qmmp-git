@@ -61,32 +61,32 @@ Decoder *DecoderTiMidityFactory::create(const QString &path, QIODevice *input)
 QList<TrackInfo> DecoderTiMidityFactory::createPlayList(const QString &path, TrackInfo::Parts parts, QStringList *)
 {
     TrackInfo info(path);
-    TiMidityHelper *helper = TiMidityHelper::instance();
+    TiMidityHelper &helper = TiMidityHelper::instance();
 
-    if((parts & TrackInfo::Properties) && helper->initialize() && helper->sampleRate())
+    if((parts & TrackInfo::Properties) && helper.initialize() && helper.sampleRate())
     {
         MidIStream *stream = mid_istream_open_file(path.toLocal8Bit().constData());
         if(stream)
         {
-            TiMidityHelper::instance()->addPtr(stream);
+            TiMidityHelper::instance().addPtr(stream);
 
             MidSongOptions options;
-            options.rate = TiMidityHelper::instance()->sampleRate();
+            options.rate = TiMidityHelper::instance().sampleRate();
             options.format = MID_AUDIO_U16LSB;
             options.channels = 2;
-            options.buffer_size = TiMidityHelper::instance()->sampleRate();
+            options.buffer_size = TiMidityHelper::instance().sampleRate();
 
             MidSong *song = mid_song_load(stream, &options);
 
             if(song)
             {
-                info.setValue(Qmmp::SAMPLERATE, helper->sampleRate());
+                info.setValue(Qmmp::SAMPLERATE, helper.sampleRate());
                 info.setValue(Qmmp::FORMAT_NAME, u"midi"_s);
                 info.setDuration(mid_song_get_total_time(song));
                 mid_song_free(song);
             }
 
-            TiMidityHelper::instance()->removePtr(stream);
+            TiMidityHelper::instance().removePtr(stream);
             mid_istream_close(stream);
         }
     }

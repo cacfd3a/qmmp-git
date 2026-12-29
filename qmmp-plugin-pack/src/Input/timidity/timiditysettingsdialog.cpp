@@ -32,7 +32,7 @@ TiMiditySettingsDialog::TiMiditySettingsDialog(QWidget *parent)
 
     QSettings settings;
     settings.beginGroup(u"TiMidity"_s);
-    QStringList files = TiMidityHelper::instance()->configFiles();
+    QStringList files = TiMidityHelper::instance().configFiles();
     QString configPath = files.isEmpty() ? QString() : files.constFirst();
     m_ui->confPathComboBox->addItems(files);
     m_ui->confPathComboBox->setEditText(settings.value(u"conf_path"_s, configPath).toString());
@@ -55,6 +55,6 @@ void TiMiditySettingsDialog::accept()
     settings.setValue(u"conf_path"_s, m_ui->confPathComboBox->currentText());
     settings.setValue(u"sample_rate"_s, m_ui->sampleRateComboBox->itemData(m_ui->sampleRateComboBox->currentIndex()));
     settings.endGroup();
-    TiMidityHelper::instance()->readSettings();
+    TiMidityHelper::instance().readSettings();
     QDialog::accept();
 }

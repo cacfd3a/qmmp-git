@@ -29,7 +29,7 @@ DecoderTiMidity::~DecoderTiMidity()
 {
     if(m_stream)
     {
-        TiMidityHelper::instance()->removePtr(m_stream);
+        TiMidityHelper::instance().removePtr(m_stream);
         mid_song_free(m_song);
         mid_istream_close(m_stream);
     }
@@ -39,7 +39,7 @@ bool DecoderTiMidity::initialize()
 {
     m_totalTime = 0;
 
-    if(!TiMidityHelper::instance()->initialize())
+    if(!TiMidityHelper::instance().initialize())
     {
         qCWarning(plugin, "initialization failed");
         return false;
@@ -57,10 +57,10 @@ bool DecoderTiMidity::initialize()
         qCWarning(plugin, "unable to open file");
         return false;
     }
-    TiMidityHelper::instance()->addPtr(m_stream);
+    TiMidityHelper::instance().addPtr(m_stream);
 
     MidSongOptions options;
-    options.rate = TiMidityHelper::instance()->sampleRate();
+    options.rate = TiMidityHelper::instance().sampleRate();
     options.format = MID_AUDIO_S16LSB;
     options.channels = 2;
     options.buffer_size = options.rate * options.channels * 2; //2 seconds

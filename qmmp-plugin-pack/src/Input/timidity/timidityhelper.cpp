@@ -18,13 +18,10 @@
  *   51 Franklin Street, Fifth Floor, Boston, MA  02110-1301, USA.         *
  ***************************************************************************/
 
-#include <QCoreApplication>
 #include <QSettings>
 #include <QFile>
 #include <qmmp/qmmp.h>
 #include "timidityhelper.h"
-
-TiMidityHelper *TiMidityHelper::m_instance = nullptr;
 
 bool TiMidityHelper::initialize()
 {
@@ -150,14 +147,10 @@ quint32 TiMidityHelper::sampleRate() const
     return m_sampleRate;
 }
 
-TiMidityHelper *TiMidityHelper::instance()
+TiMidityHelper &TiMidityHelper::instance()
 {
-    if(!m_instance)
-    {
-        m_instance = new TiMidityHelper;
-        qAddPostRoutine(TiMidityHelper::destroy);
-    }
-    return m_instance;
+    static TiMidityHelper helper;
+    return helper;
 }
 
 TiMidityHelper::TiMidityHelper()
@@ -167,14 +160,4 @@ TiMidityHelper::~TiMidityHelper()
 {
     if(m_inited)
         mid_exit();
-    m_instance = nullptr;
-}
-
-void TiMidityHelper::destroy()
-{
-    if(m_instance)
-    {
-        delete m_instance;
-        m_instance = nullptr;
-    }
 }

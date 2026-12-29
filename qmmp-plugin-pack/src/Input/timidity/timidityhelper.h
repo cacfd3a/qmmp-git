@@ -35,13 +35,11 @@ public:
     void removePtr(MidIStream *stream);
     QStringList configFiles() const;
     bool validateConfigFile(const QString &path) const;
-    static TiMidityHelper *instance();
+    static TiMidityHelper &instance();
 
 private:
     TiMidityHelper();
     ~TiMidityHelper();
-    static TiMidityHelper *m_instance;
-    static void destroy();
     bool m_inited = false;
     bool m_updateSettings = false;
     QMutex m_mutex;
