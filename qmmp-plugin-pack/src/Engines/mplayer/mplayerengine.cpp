@@ -116,7 +116,7 @@ bool MplayerEngine::enqueue(InputSource *source)
     if(!MplayerInfo::supports(source->path()))
         return false;
 
-    if(!m_process || m_process->state() == QProcess::NotRunning)
+    if(!m_source)
         m_source = source;
     else
         m_sources.enqueue(source);
@@ -211,10 +211,11 @@ void MplayerEngine::readStdOut()
             if (m_process->state() == QProcess::Running)
                 m_process->waitForFinished(3500);
             StateHandler::instance()->sendFinished();
-            if(!m_sources.isEmpty())
+            if(m_source || !m_sources.isEmpty())
             {
                 StateHandler::instance()->dispatch(Qmmp::Stopped);
-                m_source = m_sources.dequeue();
+                if(!m_source)
+                    m_source = m_sources.dequeue();
                 startMplayerProcess();
             }
             else
