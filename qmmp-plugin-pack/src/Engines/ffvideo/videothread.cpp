@@ -104,11 +104,12 @@ void VideoThread::run()
             sws = sws_getCachedContext(sws, m_context->width, m_context->height, m_context->pix_fmt,
                                        m_context->width * ratio, m_context->height * ratio,
                                        AV_PIX_FMT_RGB24, SWS_BICUBIC, nullptr, nullptr, nullptr);
-            if(frameRGB)
-                av_frame_free(&frameRGB);
+            av_frame_free(&frameRGB);
             frameRGB = av_frame_alloc();
-            av_image_alloc(frameRGB->data, frameRGB->linesize, m_context->width * ratio,
-                           m_context->height * ratio, AV_PIX_FMT_RGB24, 32);
+            frameRGB->width = m_context->width * ratio;
+            frameRGB->height = m_context->height * ratio;
+            frameRGB->format = AV_PIX_FMT_RGB24;
+            av_frame_get_buffer(frameRGB, 0);
         }
 
         if(m_pause != m_prev_pause)
@@ -184,8 +185,7 @@ void VideoThread::run()
         {
             frame->pts = frame->best_effort_timestamp;
             sws_scale(sws, frame->data, frame->linesize, 0, frame->height, frameRGB->data, frameRGB->linesize);
-            QImage img(frameRGB->data[0], m_context->width * ratio, m_context->height * ratio,
-                    frameRGB->linesize[0], QImage::Format_RGB888);
+            QImage img(frameRGB->data[0], frameRGB->width, frameRGB->height, frameRGB->linesize[0], QImage::Format_RGB888);
 
             m_mutex.lock();
             while(frame->pts * 1000 * av_q2d(m_stream->time_base) > timer_offset + timer.elapsed() && !m_user_stop)
@@ -195,14 +195,13 @@ void VideoThread::run()
                 m_mutex.lock();
             }
             m_mutex.unlock();
-            m_videoWindow->addImage(img);
+            m_videoWindow->addImage(img.copy());
             av_frame_unref(frame);
         }
     }
     m_buffer->cond()->wakeAll();
     av_frame_free(&frame);
-    if(frameRGB)
-        av_frame_free(&frameRGB);
+    av_frame_free(&frameRGB);
     sws_freeContext(sws);
     qCDebug(plugin) << "finished";
 }
