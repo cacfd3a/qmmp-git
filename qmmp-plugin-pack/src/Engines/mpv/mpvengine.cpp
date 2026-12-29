@@ -43,6 +43,9 @@ MpvEngine::MpvEngine(EngineFactory *factory, QObject *parent)
 
 MpvEngine::~MpvEngine()
 {
+    if(m_ctx)
+        mpv_terminate_destroy(m_ctx);
+
     delete m_source;
 
     while(!m_sources.isEmpty())
@@ -70,7 +73,7 @@ bool MpvEngine::enqueue(InputSource *source)
     if(!m_factory->supports(source->path()))
         return false;
 
-    if(!m_ctx)
+    if(!m_source)
         m_source = source;
     else
         m_sources.enqueue(source);
