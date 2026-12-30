@@ -84,7 +84,6 @@ HotkeyManager::HotkeyManager(QObject *parent) : QObject(parent)
         return;
     }
 
-    QCoreApplication::instance()->installEventFilter(this);
     WId rootWindow = DefaultRootWindow(HotkeyManager::display());
     QSettings settings; //load settings
     settings.beginGroup(u"Hotkey"_s);
