@@ -185,7 +185,7 @@ void ConverterDialog::reject()
     QSettings settings;
     settings.beginGroup(u"Converter"_s);
     settings.setValue(u"out_dir"_s, m_ui->outDirEdit->text());
-    settings.value(u"file_name"_s, m_ui->outFileEdit->text());
+    settings.setValue(u"file_name"_s, m_ui->outFileEdit->text());
     settings.setValue(u"overwrite"_s, m_ui->overwriteCheckBox->isChecked());
     settings.setValue(u"geometry"_s, saveGeometry());
     settings.endGroup();
@@ -291,7 +291,7 @@ void ConverterDialog::readPresets(const QString &path)
             dataList.append(QVariantHash());
         if(dataList.isEmpty())
             continue;
-        if(key == "use_16bit"_L1 && key == "tags"_L1) //boolean keys
+        if(key == "use_16bit"_L1 || key == "tags"_L1) //boolean keys
             dataList.last()[key] = (value == "true"_L1);
         else
             dataList.last()[key] = value;
