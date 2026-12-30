@@ -75,8 +75,8 @@ void AddUrlDialog::popup(QWidget *parent, PlayListModel *m)
     if(!m_instance)
     {
         m_instance = new AddUrlDialog(parent);
-        m_instance->setModel(m);
     }
+    m_instance->setModel(m);
     m_instance->show();
     m_instance->raise();
 }
@@ -138,8 +138,11 @@ void AddUrlDialog::accept()
         return;
     }
 
-    addToHistory(path);
-    m_model->addPath(path);
+    if(m_model)
+    {
+        addToHistory(path);
+        m_model->addPath(path);
+    }
     QDialog::accept();
 }
 

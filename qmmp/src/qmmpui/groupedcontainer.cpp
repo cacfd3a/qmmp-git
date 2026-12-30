@@ -375,6 +375,9 @@ QList<PlayListItem *> GroupedContainer::itemsAtLines(int pos, int length) const
 int GroupedContainer::subIndexOfLine(int lineIndex) const
 {
     updateCache();
+    if(lineIndex < 0 || lineIndex >= m_lines.count())
+        return -1;
+
     return m_lines[lineIndex].subindex;
 }
 

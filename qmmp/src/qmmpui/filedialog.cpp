@@ -86,7 +86,6 @@ public:
         }
     }
 
-    bool initialized = false;
     QString *lastDir = nullptr;
 
     static FileDialogFactory *currentFactory;
@@ -201,7 +200,6 @@ void FileDialog::popupImpl(QWidget *parent,
     FileDialog *inst = instance();
     inst->setParent(parent);
     inst->d_ptr->lastDir = dir;
-    inst->d_ptr->initialized = true;
     connect(inst, &FileDialog::filesSelected, inst, [inst](const QStringList &selected) { inst->d_func()->updateLastDir(selected); });
     if(!FileDialogPrivate::currentFactory->properties().modal)
         inst->raise(*dir, m, caption, filters.split(u";;"_s));
