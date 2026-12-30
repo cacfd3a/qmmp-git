@@ -17,24 +17,24 @@ This repository is an archive which tracks the [Qmmp source code](https://source
 
 | Field&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Value |
 |:---|:---|
-| Latest SVN revision | [`r13409`](https://github.com/cacfd3a/qmmp-git/commit/b3010e9300b0bacc1d17d2efb7eba494b97ed9f5) |
-| Last changed | 2026-12-29 21:15:32 UTC |
+| Latest SVN revision | [`r13429`](https://github.com/cacfd3a/qmmp-git/commit/2cec79b4462c268488c92336f2ca1da39778f10a) |
+| Last changed | 2026-12-30 23:41:58 UTC |
 | Branches | [51](https://github.com/cacfd3a/qmmp-git/branches) |
 | Tags (3) | [`qmmp-2.4.3`](https://github.com/cacfd3a/qmmp-git/releases/tag/qmmp-2.4.3) [`qmmp-2.4.2`](https://github.com/cacfd3a/qmmp-git/releases/tag/qmmp-2.4.2) [`qmmp-2.4.1`](https://github.com/cacfd3a/qmmp-git/releases/tag/qmmp-2.4.1) |
 #### Recent commits (last 10)
 
 | | Revision&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Date&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Message |
 |---:|:---|:---|:---|
-| → | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13409`](https://github.com/cacfd3a/qmmp-git/commit/b3010e9300b0bacc1d17d2efb7eba494b97ed9f5) | 2026-12-29 20:42 | timidity: using C++11 style  singleton |
-| | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13408`](https://github.com/cacfd3a/qmmp-git/commit/f934cd9343391c1aec65adf849a7a38f95f6bfa4) | 2026-12-29 20:15 | mplayer: fixed memory leak |
-| | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13407`](https://github.com/cacfd3a/qmmp-git/commit/ae6f4389e1c5b9023fcbdb7225f18726399b1c39) | 2026-12-29 20:02 | mpv: fixed memory leaks |
-| | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13406`](https://github.com/cacfd3a/qmmp-git/commit/73f7e895323765d322232f1ae4be1a76df4c55b1) | 2026-12-29 19:54 | ffvideo: fixed memory leak |
-| | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13405`](https://github.com/cacfd3a/qmmp-git/commit/b41bddfb762a986b91ea05e2375485b618518383) | 2026-12-29 19:02 | ffvideo: fixed possible memory leaks |
-| | [`qmmp-2.4`](https://github.com/cacfd3a/qmmp-git/tree/qmmp-2.4)/[`r13404`](https://github.com/cacfd3a/qmmp-git/commit/c789d477f8da6c0e7c5e4b3ec2f4cd2edac4601c) | 2026-12-28 20:11 | fixed includes |
-| | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13403`](https://github.com/cacfd3a/qmmp-git/commit/b92409b8ac3a8d1bf7ca7834cfbbdb470d646779) | 2026-12-28 20:09 | fixed includes |
-| | [`qmmp-2.4`](https://github.com/cacfd3a/qmmp-git/tree/qmmp-2.4)/[`r13402`](https://github.com/cacfd3a/qmmp-git/commit/ca0b0759a2707a34047211a66dc335cc52c08dcf) | 2026-12-28 20:08 | fixed error messages |
-| | [`qmmp-2.4`](https://github.com/cacfd3a/qmmp-git/tree/qmmp-2.4)/[`r13401`](https://github.com/cacfd3a/qmmp-git/commit/1ac9fad44f1434f33369aa16c2c34e6658719c2c) | 2026-12-28 20:06 | http: refactoring |
-| | [`qmmp-2.4`](https://github.com/cacfd3a/qmmp-git/tree/qmmp-2.4)/[`r13400`](https://github.com/cacfd3a/qmmp-git/commit/4b95d943a2ecf2b652dc44a5eb9ee64f4b8ace31) | 2026-12-28 20:00 | mpeg/mad: fixed song length calculation |
+| → | [`qmmp-2.4`](https://github.com/cacfd3a/qmmp-git/tree/qmmp-2.4)/[`r13429`](https://github.com/cacfd3a/qmmp-git/commit/2cec79b4462c268488c92336f2ca1da39778f10a) | 2026-12-30 21:20 | converter: fixed possible crash |
+| | [`qmmp-2.4`](https://github.com/cacfd3a/qmmp-git/tree/qmmp-2.4)/[`r13428`](https://github.com/cacfd3a/qmmp-git/commit/f6c9648357827058506ed9e82416780c528561dc) | 2026-12-30 21:18 | converter: fixed file name saving |
+| | [`qmmp-2.4`](https://github.com/cacfd3a/qmmp-git/tree/qmmp-2.4)/[`r13427`](https://github.com/cacfd3a/qmmp-git/commit/63aa007719c93d1e073c6b470509177135bf3413) | 2026-12-30 21:17 | aac: fixed id3v2 parsing |
+| | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13426`](https://github.com/cacfd3a/qmmp-git/commit/b92b77db7808ea50a7a4d301aa1ab1da92714382) | 2026-12-30 21:16 | converter: fixed possible crash |
+| | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13425`](https://github.com/cacfd3a/qmmp-git/commit/bbb14e50bae510a968256cde832d18065c47633a) | 2026-12-30 21:15 | converter: fixed file name saving |
+| | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13424`](https://github.com/cacfd3a/qmmp-git/commit/98e28c951205fd1d3d4290dc575c5cba55b249a7) | 2026-12-30 21:12 | aac: fixed id3v2 parsing |
+| | [`qmmp-2.4`](https://github.com/cacfd3a/qmmp-git/tree/qmmp-2.4)/[`r13423`](https://github.com/cacfd3a/qmmp-git/commit/26c92fa8e8d17ce2c0bd452bab01eaa720a55194) | 2026-12-30 20:41 | hotkey: removed useless code |
+| | [`qmmp-2.4`](https://github.com/cacfd3a/qmmp-git/tree/qmmp-2.4)/[`r13422`](https://github.com/cacfd3a/qmmp-git/commit/17d2cf717d43d83591a18853d49078d1d3af5608) | 2026-12-30 20:40 | hotkey: fixed "volume mute" hotkey under Windows |
+| | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13421`](https://github.com/cacfd3a/qmmp-git/commit/e7588ee8c459adb6256144158c4ee949262dc0db) | 2026-12-30 20:38 | hotkey: removed useless code |
+| | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13420`](https://github.com/cacfd3a/qmmp-git/commit/8214d9f5d5689ef2069a0975c49c3a69d8f62d99) | 2026-12-30 20:34 | hotkey: fixed "volume mute" hotkey under Windows |
 ## Description
 Qmmp is an audio-player, written with the help of the Qt library. The user interface is similar to [Winamp](https://nl.wikipedia.org/wiki/Winamp) or [XMMS](https://nl.wikipedia.org/wiki/XMMS). Alternative user interfaces are available, for example by downloading `.wsz` files from the [Webamp Skin Museum](https://skins.webamp.org/).
 
