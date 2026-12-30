@@ -507,7 +507,7 @@ void HistoryWindow::on_historyTreeWidget_customContextMenuRequested(const QPoint
         return;
 
     QStringList paths;
-    paths.resize(items.size());
+    paths.reserve(items.size());
     for(const QTreeWidgetItem *item : std::as_const(items))
         paths << item->data(1, PathRole).toString();
 
