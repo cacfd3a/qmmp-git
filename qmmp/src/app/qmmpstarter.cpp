@@ -429,11 +429,17 @@ void QMMPStarter::writeCommand()
 {
     QString workingDir = QDir::currentPath() + u"|||"_s;
     QByteArray barray;
-    barray.append(workingDir.toUtf8 ());
+    barray.append(workingDir.toUtf8());
     barray.append(argString.isEmpty() ? "--show-mw" : argString.toUtf8());
     while(!barray.isEmpty())
     {
         qint64 size = m_socket->write(barray);
+        if(size < 0)
+        {
+            qCWarning(core) << "unable to send message. Error:" << m_socket->errorString();
+            m_finished = true;
+            return;
+        }
         barray.remove(0, size);
     }
     m_socket->flush();
@@ -471,6 +477,11 @@ void QMMPStarter::readCommand()
         return;
     }
     QStringList slist = QString::fromUtf8(inputArray.data()).split(u"|||"_s, Qt::SkipEmptyParts);
+    if(slist.isEmpty())
+    {
+        socket->deleteLater();
+        return;
+    }
     QString cwd = slist.takeAt(0);
     QString out = processCommandArgs(slist, cwd);
     if(!out.isEmpty())
