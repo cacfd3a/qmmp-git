@@ -54,7 +54,7 @@ QList<PlayListTrack*> XSPFPlaylistFormat::decode(const QByteArray &contents)
     }
 
     QXmlStreamReader xml(contents_copy);
-    while(!xml.atEnd() || !xml.hasError())
+    while(!xml.atEnd() && !xml.hasError())
     {
         xml.readNext();
         if (xml.isStartElement())
