@@ -98,7 +98,7 @@ HotkeyManager::HotkeyManager(QObject *parent) : QObject(parent)
     qApp->installNativeEventFilter(this);
     QSettings settings; //load settings
     settings.beginGroup(u"Hotkey"_s);
-    for (int i = Hotkey::PLAY; i <= Hotkey::JUMP_TO_TRACK; ++i)
+    for (int i = Hotkey::PLAY; i <= Hotkey::VOLUME_MUTE; ++i)
     {
         quint32 key = settings.value(QStringLiteral("key_%1").arg(i), Hotkey::defaultKey(i)).toUInt();
         quint32 mod = settings.value(QStringLiteral("modifiers_%1").arg(i), 0).toUInt();
