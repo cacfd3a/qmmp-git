@@ -38,39 +38,39 @@ AACFile::AACFile(QIODevice *input, bool metaData, bool adts) : m_input(input)
     //read id3v2 tag if possible
     if(!memcmp(buf, "ID3", 3))
     {
-        TagLib::ByteVector byteVector(buf, sizeof(buf));
+        TagLib::ByteVector byteVector(buf, buf_at);
         TagLib::ID3v2::Header header(byteVector);
 
         if(input->isSequential())
         {
-            if(header.tagSize() >= buf_at)
+            if(header.completeTagSize() >= buf_at)
             {
                 qCWarning(plugin, "unable to parse id3v2");
                 return;
             }
 
             if(metaData)
-                parseID3v2(QByteArray(buf, header.tagSize()));
+                parseID3v2(QByteArray(buf, header.completeTagSize()));
 
-            buf_at = sizeof(buf) - header.tagSize();
-            memmove(buf, buf + header.tagSize() + header.tagSize(), sizeof(buf) - header.tagSize());
+            buf_at -= header.completeTagSize();
+            memmove(buf, buf + header.completeTagSize(), buf_at);
         }
         else
         {
             if(metaData)
             {
                 if(header.tagSize() <= buf_at)
-                    parseID3v2(QByteArray(buf, header.tagSize()));
+                    parseID3v2(QByteArray(buf, header.completeTagSize()));
                 else
-                    parseID3v2(input->read(header.tagSize()));
+                    parseID3v2(input->read(header.completeTagSize()));
             }
 
-            input->seek(header.tagSize());
+            input->seek(header.completeTagSize());
             buf_at = input->read(buf, sizeof(buf));
             input->seek(0); //restore inital position
         }
 
-        m_offset += header.tagSize();
+        m_offset += header.completeTagSize();
     }
 
     int adts_offset = 0;
@@ -274,7 +274,7 @@ void AACID3v2Tag::read()
 
     header()->setData(TagLib::ByteVector(m_buf.constData(), TagLib::ID3v2::Header::size()));
 
-    if(header()->tagSize() > (uint)m_buf.size())
+    if(header()->completeTagSize() > (uint)m_buf.size())
         return;
 
     TagLib::ByteVector v(m_buf.constData() + header()->size(), header()->tagSize());
