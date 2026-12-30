@@ -63,7 +63,8 @@ QList<PlayListTrack *> PLSPlaylistFormat::decode(const QByteArray &contents) con
 
         if((match = fileRegExp.match(line)).hasMatch())
         {
-            if((number = match.captured(1).toInt()) > 0)
+            number = match.captured(1).toInt();
+            if(number > 0 && number <= out.count() + 1)
             {
                 while(number > out.count())
                     out << new PlayListTrack();
@@ -74,7 +75,8 @@ QList<PlayListTrack *> PLSPlaylistFormat::decode(const QByteArray &contents) con
         }
         else if((match = fullTitleRegExp.match(line)).hasMatch())
         {
-            if((number = match.captured(1).toInt()) > 0)
+            number = match.captured(1).toInt();
+            if(number > 0 && number <= out.count() + 1)
             {
                 while(number > out.count())
                     out << new PlayListTrack();
@@ -86,7 +88,8 @@ QList<PlayListTrack *> PLSPlaylistFormat::decode(const QByteArray &contents) con
         }
         else if((match = titleRegExp.match(line)).hasMatch())
         {
-            if((number = match.captured(1).toInt()) > 0)
+            number = match.captured(1).toInt();
+            if(number > 0 && number <= out.count() + 1)
             {
                 while(number > out.count())
                     out << new PlayListTrack();
@@ -97,7 +100,8 @@ QList<PlayListTrack *> PLSPlaylistFormat::decode(const QByteArray &contents) con
         }
         else if((match = lengthRegExp.match(line)).hasMatch())
         {
-            if((number = match.captured(1).toInt()) > 0)
+            number = match.captured(1).toInt();
+            if(number > 0 && number <= out.count() + 1)
             {
                 while(number > out.count())
                     out << new PlayListTrack();

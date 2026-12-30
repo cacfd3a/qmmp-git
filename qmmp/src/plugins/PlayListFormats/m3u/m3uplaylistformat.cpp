@@ -89,7 +89,7 @@ QByteArray M3UPlaylistFormat::encode(const QList<PlayListTrack*> &contents, cons
 {
     QStringList out = { u"#EXTM3U"_s };
     MetaDataFormatter formatter(u"%if(%p,%p - %t,%t)%if(%p|%t,,%f)"_s);
-    QString m3uDir = QFileInfo(path).canonicalPath();
+    QString m3uDir = QFileInfo(path).canonicalPath() + QLatin1Char('/');
 
     for(const PlayListTrack *f : std::as_const(contents))
     {
