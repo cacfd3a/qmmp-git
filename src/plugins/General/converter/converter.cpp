@@ -261,8 +261,9 @@ void Converter::run()
 
             if(full_path.endsWith(u".mp3"_s, Qt::CaseInsensitive))
             {
-                TagLib::MPEG::File *mpeg_file = dynamic_cast <TagLib::MPEG::File *> (file.file());
-                mpeg_file->save(TagLib::MPEG::File::ID3v2, TagLib::File::StripOthers);
+                TagLib::MPEG::File *mpeg_file = dynamic_cast<TagLib::MPEG::File *> (file.file());
+                if(mpeg_file)
+                    mpeg_file->save(TagLib::MPEG::File::ID3v2, TagLib::File::StripOthers);
             }
             else
                 file.save();
