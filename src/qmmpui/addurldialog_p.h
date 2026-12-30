@@ -55,7 +55,7 @@ private:
     void addToHistory(const QString &path);
     static QPointer<AddUrlDialog> m_instance;
     Ui::AddUrlDialog *m_ui;
-    PlayListModel *m_model;
+    QPointer<PlayListModel> m_model;
     PlayListDownloader *m_downloader;
     QStringList m_history;
     QPushButton *m_addButton;

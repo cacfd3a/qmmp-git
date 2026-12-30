@@ -484,6 +484,11 @@ PlayListModel::PlayListModel(const QString &name, QObject *parent) :
 PlayListModel::~PlayListModel()
 {
     blockSignals(true);
+    if(d_ptr->task->isRunning())
+    {
+        d_ptr->task->terminate();
+        d_ptr->task->wait();
+    }
     d_ptr->loader->finish();
     d_ptr->coverLoder->finish();
     clear();
