@@ -42,7 +42,7 @@ QList< QPair<Qmmp::ChannelPosition, DWORD> > OutputDirectSound::m_dsound_pos = {
    {Qmmp::CHAN_REAR_RIGHT, SPEAKER_BACK_RIGHT},
    {Qmmp::CHAN_REAR_CENTER, SPEAKER_BACK_CENTER},
    {Qmmp::CHAN_SIDE_LEFT, SPEAKER_SIDE_LEFT},
-   {Qmmp::CHAN_SIDE_RIGHT, SPEAKER_BACK_RIGHT}
+   {Qmmp::CHAN_SIDE_RIGHT, SPEAKER_SIDE_RIGHT}
 };
 
 OutputDirectSound::OutputDirectSound() : Output()
