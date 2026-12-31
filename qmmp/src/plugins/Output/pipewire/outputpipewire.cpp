@@ -226,6 +226,7 @@ bool OutputPipeWire::initialize(quint32 freq, const ChannelMap &map, Qmmp::Audio
             break;
         default:
             info.format = SPA_AUDIO_FORMAT_S16_LE;
+            format = Qmmp::PCM_S16LE;
     }
 
     for(int i = 0; i < map.count(); i++)
