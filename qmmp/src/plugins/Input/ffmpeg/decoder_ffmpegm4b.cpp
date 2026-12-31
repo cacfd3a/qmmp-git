@@ -154,7 +154,7 @@ qint64 DecoderFFmpegM4b::read(unsigned char *data, qint64 size)
     if(m_buf) //read remaining data first
     {
         len = qMin(m_bufSize, size);
-        memmove(data, m_buf, len);
+        memcpy(data, m_buf, len);
         if(size >= m_bufSize)
         {
             delete[] m_buf;
@@ -162,7 +162,10 @@ qint64 DecoderFFmpegM4b::read(unsigned char *data, qint64 size)
             m_bufSize = 0;
         }
         else
-            memmove(m_buf, m_buf + len, size - len);
+        {
+            m_bufSize -= len;
+            memmove(m_buf, m_buf + len, m_bufSize);
+        }
     }
     else
         len = m_decoder->read(data, size);
@@ -183,7 +186,7 @@ qint64 DecoderFFmpegM4b::read(unsigned char *data, qint64 size)
     delete[] m_buf;
     m_bufSize = len - len2;
     m_buf = new char[m_bufSize];
-    memmove(m_buf, data + len2, m_bufSize);
+    memcpy(m_buf, data + len2, m_bufSize);
     return len2;
 }
 

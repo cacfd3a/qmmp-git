@@ -120,7 +120,7 @@ qint64 DecoderCUE::read(unsigned char *data, qint64 size)
     if(m_buf) //read remaining data first
     {
         len = qMin(m_buf_size, size);
-        memmove(data, m_buf, len);
+        memcpy(data, m_buf, len);
         if(size >= m_buf_size)
         {
             delete[] m_buf;
@@ -128,7 +128,10 @@ qint64 DecoderCUE::read(unsigned char *data, qint64 size)
             m_buf_size = 0;
         }
         else
-            memmove(m_buf, m_buf + len, size - len);
+        {
+            m_buf_size -= len;
+            memmove(m_buf, m_buf + len, m_buf_size);
+        }
     }
     else
         len = m_decoder->read(data, size);
@@ -149,7 +152,7 @@ qint64 DecoderCUE::read(unsigned char *data, qint64 size)
     delete[] m_buf;
     m_buf_size = len - len2;
     m_buf = new char[m_buf_size];
-    memmove(m_buf, data + len2, m_buf_size);
+    memcpy(m_buf, data + len2, m_buf_size);
     return len2;
 }
 
