@@ -949,7 +949,7 @@ QRegion Skin::createRegion(const QString &path, const QString &group) const
         }
         QVector<QPoint> points;
 
-        for(int l = 0; l < lp.size(); l += 2)
+        for(int l = 0; l < lp.size() - 1; l += 2)
         {
             points << QPoint(lp.at(l) * r, lp.at(l + 1) * r);
         }

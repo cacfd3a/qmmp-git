@@ -78,7 +78,7 @@ QMMP_EXPORT Q_DECLARE_LOGGING_CATEGORY(core)
 QMMP_EXPORT Q_DECLARE_LOGGING_CATEGORY(plugin)
 
 #if QT_VERSION < QT_VERSION_CHECK(6, 5, 0)
-#define qCFatal qCCritical
+#define qCFatal(category, ...) qFatal(__VA_ARGS__)
 #endif
 
 
