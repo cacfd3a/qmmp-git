@@ -266,6 +266,7 @@ void QSUiEqualizer::deletePreset()
     if(index != -1)
     {
         m_presetComboBox->removeItem(index);
+        m_presets.remove(index);
     }
     m_presetComboBox->clearEditText();
 }
