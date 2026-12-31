@@ -70,7 +70,7 @@ bool OutputQtMultimedia::initialize(quint32 freq, const ChannelMap &map, Qmmp::A
         qformat.setSampleFormat(QAudioFormat::Int32);
         break;
     case Qmmp::PCM_FLOAT:
-        qformat.setSampleFormat(QAudioFormat::Int32);
+        qformat.setSampleFormat(QAudioFormat::Float);
         break;
     default:
         break;

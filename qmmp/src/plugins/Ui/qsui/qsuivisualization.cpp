@@ -348,7 +348,7 @@ void QSUiScope::process(float *buffer, int width, int height)
     int step = (QMMP_VISUAL_NODE_SIZE << 8) / width;
     int pos = 0;
 
-    if (step <= 0 || width <= 0)
+    if(step <= 0 || width <= 0)
         return;
 
     if(m_width != width )
