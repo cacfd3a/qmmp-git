@@ -946,7 +946,7 @@ void QSUiMainWindow::onCurrentPlayListChanged(PlayListModel *current, PlayListMo
     m_statusBar->updatePlayListStatus();
     connect(current, &PlayListModel::listChanged, this, &QSUiMainWindow::onListChanged);
     if(previous)
-        disconnect(current, &PlayListModel::listChanged, this, &QSUiMainWindow::onListChanged);
+        disconnect(previous, &PlayListModel::listChanged, this, &QSUiMainWindow::onListChanged);
 }
 
 void QSUiMainWindow::generateCopySelectedMenu()
