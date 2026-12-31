@@ -659,7 +659,7 @@ void SkinnedPlayList::onCurrentPlayListChanged(PlayListModel *current, PlayListM
     m_titleBar->setModel(current);
     connect(current, &PlayListModel::listChanged, this, &SkinnedPlayList::onListChanged);
     if(previous)
-        disconnect(current, &PlayListModel::listChanged, this, &SkinnedPlayList::onListChanged);
+        disconnect(previous, &PlayListModel::listChanged, this, &SkinnedPlayList::onListChanged);
 }
 
 void SkinnedPlayList::onListChanged(int flags)
