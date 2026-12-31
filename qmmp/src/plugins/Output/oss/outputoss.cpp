@@ -194,7 +194,9 @@ VolumeSettings VolumeOSS::volume() const
         return vol;
     int cmd;
     int v, devs = 0;
-    ioctl(m_mixer_fd, SOUND_MIXER_READ_DEVMASK, &devs);
+    if(ioctl(m_mixer_fd, SOUND_MIXER_READ_DEVMASK, &devs) < 0)
+        return vol;
+
     if((devs & SOUND_MASK_PCM) && !m_master)
         cmd = SOUND_MIXER_READ_PCM;
 
@@ -203,7 +205,9 @@ VolumeSettings VolumeOSS::volume() const
     else
         return vol;
 
-    ioctl(m_mixer_fd, cmd, &v);
+    if(ioctl(m_mixer_fd, cmd, &v) < 0)
+        return vol;
+
     vol.left = (v & 0x00FF);
     vol.right = (v & 0xFF00) >> 8;
     return vol;
