@@ -76,24 +76,22 @@ void ShadedVisual::stop()
     clear();
 }
 
-void ShadedVisual::process ()
+void ShadedVisual::process()
 {
-    int step = (QMMP_VISUAL_NODE_SIZE << 8)/74;
+    int step = (QMMP_VISUAL_NODE_SIZE << 8) / 76;
     int pos = 0;
     int l = 0;
     int r = 0;
 
-    for (int i = 0; i < 75; ++i)
+    for (int i = 0; i < 76; ++i)
     {
         pos += step;
 
         int j_l = abs(m_left_buffer[pos >> 8] * 8.0);
-        j_l = qMin(j_l, 15);
-        l = qMax(l, j_l);
+        l = qBound(0, j_l, 15);
 
         int j_r = abs(m_right_buffer[pos >> 8] * 8.0);
-        j_r = qMin(j_r, 15);
-        r = qMax(r, j_r);
+        r = qBound(0, j_r, 15);
     }
     m_l -= 0.5;
     m_l = qMax(m_l, (double)l);
