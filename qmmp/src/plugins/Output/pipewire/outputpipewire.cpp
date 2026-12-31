@@ -264,6 +264,7 @@ bool OutputPipeWire::initialize(quint32 freq, const ChannelMap &map, Qmmp::Audio
 
 qint64 OutputPipeWire::latency()
 {
+    pw_thread_loop_lock(m_loop);
     quint32 freq = sampleRate();
     qint64 delayMs = (m_buffer_at + m_spaBufferSize) / m_stride * 1000 / freq;
     struct pw_time ts;
@@ -280,6 +281,7 @@ qint64 OutputPipeWire::latency()
             delayMs += ts.delay * SPA_MSEC_PER_SEC * ts.rate.num / ts.rate.denom;
         }
     }
+     pw_thread_loop_unlock(m_loop);
 
     return delayMs;
 }
@@ -320,8 +322,8 @@ void OutputPipeWire::reset()
     pw_thread_loop_lock(m_loop);
     m_buffer_at = 0;
     //m_spaBufferSize = 0;
-    pw_thread_loop_unlock(m_loop);
     pw_stream_flush(m_stream, false);
+    pw_thread_loop_unlock(m_loop);
 }
 
 void OutputPipeWire::suspend()
@@ -426,13 +428,25 @@ void OutputPipeWire::onProcess(void *data)
     }
 
     struct pw_buffer *b = pw_stream_dequeue_buffer(o->m_stream);
+    if(!b)
+    {
+        qCWarning(plugin, "pw_stream_dequeue_buffer failed");
+        return;
+    }
     struct spa_buffer *buf = b->buffer;
+    if(!b->buffer->datas[0].data)
+    {
+        qCWarning(plugin, "pw_stream_dequeue_buffer received null buffer");
+        return;
+    }
 
+    pw_thread_loop_lock(o->m_loop);
     uint32_t size = qMin(buf->datas[0].maxsize, uint32_t(o->m_buffer_at));
     o->m_spaBufferSize = size;
     memcpy(buf->datas[0].data, o->m_buffer, size);
     o->m_buffer_at -= size;
     memmove(o->m_buffer, o->m_buffer + size, o->m_buffer_at);
+    pw_thread_loop_unlock(o->m_loop);
 
     b->buffer->datas[0].chunk->offset = 0;
     b->buffer->datas[0].chunk->size = size;
