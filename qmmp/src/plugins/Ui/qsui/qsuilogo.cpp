@@ -217,7 +217,7 @@ void QSUiLogo::processPreset4()
 
         while(k < m_value * count / 65536 / 2)
         {
-            int value = std::abs(m_buffer[qMin(at++, QMMP_VISUAL_NODE_SIZE)] * 16);
+            int value = std::abs(m_buffer[qMin(at++, QMMP_VISUAL_NODE_SIZE) - 1] * 16);
             line.replace(line.indexOf(QLatin1Char('X')), 1, QStringLiteral("%1").arg(value, 0, 16).toUpper());
             k++;
         }
@@ -226,7 +226,7 @@ void QSUiLogo::processPreset4()
 
         while(k < m_value * count / 65536 / 2)
         {
-            int value = std::abs(m_buffer[qMin(at++, QMMP_VISUAL_NODE_SIZE)] * 16);
+            int value = std::abs(m_buffer[qMin(at++, QMMP_VISUAL_NODE_SIZE) - 1] * 16);
             line.replace(line.lastIndexOf(QLatin1Char('X')), 1, QStringLiteral("%1").arg(value, 0, 16).toUpper());
             k++;
         }

@@ -55,5 +55,6 @@ void QSUiShortcutItem::setShortcut(const QKeySequence &s)
 
 void QSUiShortcutItem::applyShortcut()
 {
-    m_action->setShortcut(m_shortcut);
+    if(m_action)
+        m_action->setShortcut(m_shortcut);
 }

@@ -22,6 +22,7 @@
 
 #include <QTreeWidgetItem>
 #include <QKeySequence>
+#include <QPointer>
 
 class QWidget;
 class QAction;
@@ -42,7 +43,7 @@ public:
     void applyShortcut();
 
 private:
-    QAction *m_action;
+    QPointer<QAction> m_action;
     QKeySequence m_shortcut;
 
 };

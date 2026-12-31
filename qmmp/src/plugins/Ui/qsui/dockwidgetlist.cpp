@@ -118,6 +118,13 @@ void DockWidgetList::onWidgetAdded(const QString &id)
             return;
     }
 
+    QWidget *w = General::createWidget(id, m_mw);
+    if(!w)
+    {
+        qCCritical(plugin) << "missing widget with id:" << id;
+        return;
+    }
+
     WidgetDescription desc = General::widgetDescription(id);
     QDockWidget *dockWidget = new QDockWidget(desc.name, m_mw);
     dockWidget->setObjectName(id);
@@ -130,7 +137,6 @@ void DockWidgetList::onWidgetAdded(const QString &id)
     QSUiActionManager::instance()->registerDockWidget(dockWidget, id, desc.shortcut);
     setTitleBarsVisible(m_titleBarsVisible);
 
-    QWidget *w = General::createWidget(id, m_mw);
     dockWidget->setWidget(w);
     w->show();
 }
