@@ -185,7 +185,10 @@ int DecoderAAC::bitrate() const
 
 void DecoderAAC::seek(qint64 pos)
 {
-    input()->seek(pos * input()->size() / m_totalTime);
-    NeAACDecPostSeekReset (data()->handle, 0);
-    m_input_at = 0;
+    if(m_totalTime > 0)
+    {
+        input()->seek(pos * input()->size() / m_totalTime);
+        NeAACDecPostSeekReset (data()->handle, 0);
+        m_input_at = 0;
+    }
 }
