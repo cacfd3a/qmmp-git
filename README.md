@@ -17,24 +17,24 @@ This repository is an archive which tracks the [Qmmp source code](https://source
 
 | Field&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Value |
 |:---|:---|
-| Latest SVN revision | [`r13443`](https://github.com/cacfd3a/qmmp-git/commit/0675f014fda2d47c4fd450658514146568750413) |
-| Last changed | 2027-01-01 07:03:21 UTC |
+| Latest SVN revision | [`r13450`](https://github.com/cacfd3a/qmmp-git/commit/8ee8b7fadedab10627e0588e7ff28de7fe5566c8) |
+| Last changed | 2027-01-01 21:22:09 UTC |
 | Branches | [51](https://github.com/cacfd3a/qmmp-git/branches) |
 | Tags (3) | [`qmmp-2.4.3`](https://github.com/cacfd3a/qmmp-git/releases/tag/qmmp-2.4.3) [`qmmp-2.4.2`](https://github.com/cacfd3a/qmmp-git/releases/tag/qmmp-2.4.2) [`qmmp-2.4.1`](https://github.com/cacfd3a/qmmp-git/releases/tag/qmmp-2.4.1) |
 #### Recent commits (last 10)
 
 | | Revision&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Date&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Message |
 |---:|:---|:---|:---|
-| → | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13443`](https://github.com/cacfd3a/qmmp-git/commit/0675f014fda2d47c4fd450658514146568750413) | 2026-12-31 22:32 | fixed remaining data size calculation for CUE tracks |
+| → | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13450`](https://github.com/cacfd3a/qmmp-git/commit/8ee8b7fadedab10627e0588e7ff28de7fe5566c8) | 2027-01-01 21:15 | sndfile: fixed displaying genre |
+| | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13449`](https://github.com/cacfd3a/qmmp-git/commit/bd9b92cf395863b85a6592333240fb6cb72bb2e2) | 2027-01-01 21:12 | mpc: fixed possible buffer overflow |
+| | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13448`](https://github.com/cacfd3a/qmmp-git/commit/000516b41a516fd4353a129180e776a55275d6c0) | 2027-01-01 20:31 | aac: fixed possible division by zero |
+| | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13447`](https://github.com/cacfd3a/qmmp-git/commit/599f57046752fb6dbcca956f1f2b5fb4279b0710) | 2027-01-01 20:22 | wavpack: fixed cue tracks offset |
+| | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13446`](https://github.com/cacfd3a/qmmp-git/commit/96bced8cb6fa92165739bc4033022a1d18cde606) | 2027-01-01 20:12 | flac: added extra checks |
+| | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13445`](https://github.com/cacfd3a/qmmp-git/commit/3848100db69680f2e6e1ecaa9fef30b01a8eb7ed) | 2027-01-01 19:45 | gme: fixed track number checking |
+| | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13444`](https://github.com/cacfd3a/qmmp-git/commit/9c6ed4d7b6cca6ddddca47f03fc26ac580174dde) | 2027-01-01 19:29 | ffmpeg: fixed cover art reading |
+| | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13443`](https://github.com/cacfd3a/qmmp-git/commit/0675f014fda2d47c4fd450658514146568750413) | 2026-12-31 22:32 | fixed remaining data size calculation for CUE tracks |
 | | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13442`](https://github.com/cacfd3a/qmmp-git/commit/91918f9794b02bea3225ce96f0f20e724162fc47) | 2026-12-31 22:08 | flac: fixed multiple bugs |
 | | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13441`](https://github.com/cacfd3a/qmmp-git/commit/4a661c63c85afd82dd710da84fb97bdec3b4e92c) | 2026-12-31 20:12 | qtmultimedia: fixed float format |
-| | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13440`](https://github.com/cacfd3a/qmmp-git/commit/d2deb7372fcf751b4c4d2d4d3486c719b9c3d686) | 2026-12-31 19:59 | qsui: fixed several crashes |
-| | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13439`](https://github.com/cacfd3a/qmmp-git/commit/32b045886bfe00fdc72c2ec99c01b858d03bfd6e) | 2026-12-31 16:49 | qsui: fixed hotkey settings |
-| | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13438`](https://github.com/cacfd3a/qmmp-git/commit/184eedf0383e57232ac0a557fd43fbfaa1d4e5ac) | 2026-12-31 16:45 | qsui: fixed preset list synchronization |
-| | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13437`](https://github.com/cacfd3a/qmmp-git/commit/10209790639baf84a3b9c9ccd8cacfb67026aa6f) | 2026-12-31 16:43 | qsui: fixed current playlist tracking |
-| | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13436`](https://github.com/cacfd3a/qmmp-git/commit/245dbe9baa2fbe06584783b2500af2940f56ac94) | 2026-12-31 16:37 | skinned: fixed crushes on some corrupted skins |
-| | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13435`](https://github.com/cacfd3a/qmmp-git/commit/b7348a78c77e52b80fcb77cdb4df26eba230c250) | 2026-12-31 16:12 | ladspa: added missing settings.endGroup() |
-| | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13434`](https://github.com/cacfd3a/qmmp-git/commit/5f9b1ec77c5605361282589fe2568b69991e1474) | 2026-12-31 16:04 | skinned: fixed possible buffer underrun |
 ## Description
 Qmmp is an audio-player, written with the help of the Qt library. The user interface is similar to [Winamp](https://nl.wikipedia.org/wiki/Winamp) or [XMMS](https://nl.wikipedia.org/wiki/XMMS). Alternative user interfaces are available, for example by downloading `.wsz` files from the [Webamp Skin Museum](https://skins.webamp.org/).
 
