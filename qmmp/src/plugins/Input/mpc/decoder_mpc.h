@@ -37,11 +37,6 @@ public:
     explicit DecoderMPC(QIODevice *i);
     virtual ~DecoderMPC();
 
-    struct mpc_data *data()
-    {
-        return m_data;
-    }
-
      // Standard Decoder API
     bool initialize() override;
     qint64 totalTime() const override;
@@ -51,9 +46,10 @@ public:
 
 private:
     struct mpc_data *m_data = nullptr;
-    long m_len = 0;
     int m_bitrate = 0;
     qint64 m_totalTime = 0;
+    MPC_SAMPLE_FORMAT m_buffer[MPC_DECODER_BUFFER_LENGTH];
+    qint64 m_buffer_at = 0;
 };
 
 
