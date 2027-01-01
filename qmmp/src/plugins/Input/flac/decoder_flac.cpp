@@ -349,25 +349,37 @@ bool DecoderFLAC::initialize()
     m_data->read_bytes = 0;
     m_data->frame_counter = 0;
 
+    char probeBuffer[500];
+    //skip id3v2
+    qint64 probeBufferSize = m_data->input->peek(probeBuffer, sizeof(probeBuffer));
+    if(probeBufferSize < TagLib::ID3v2::Header::size())
+    {
+        qCWarning(plugin, "unable to peek data from file");
+        return false;
+    }
+
+    ulong id3v2Size = findID3v2(probeBuffer, probeBufferSize);
+    if(id3v2Size > 0)
+    {
+        qCDebug(plugin, "skipping id3v2 tag (%lu bytes)", id3v2Size);
+        m_data->input->seek(id3v2Size);
+        probeBufferSize = m_data->input->peek(probeBuffer, sizeof(probeBuffer));
+        m_data->input->seek(0);
+        if(probeBufferSize < 4)
+        {
+            qCWarning(plugin, "unable to peek data from file");
+            return false;
+        }
+    }
 
     if(!m_data->decoder)
     {
         qCDebug(plugin, "creating FLAC__StreamDecoder");
         m_data->decoder = FLAC__stream_decoder_new ();
     }
-    char buf[500];
-    //skip id3v2
-    m_data->input->peek(buf, sizeof(buf));
-    ulong id3v2_size = findID3v2(buf, sizeof(buf));
-    if(id3v2_size)
-    {
-        qCDebug(plugin, "skipping id3v2 tag (%lu bytes)", id3v2_size);
-        m_data->input->seek(id3v2_size);
-    }
-    m_data->input->peek(buf,sizeof(buf));
-    m_data->input->seek(0);
+
     qCDebug(plugin, "setting callbacks");
-    if(!memcmp(buf, "OggS", 4))
+    if(!memcmp(probeBuffer, "OggS", 4))
     {
         if(!FLAC_API_SUPPORTS_OGG_FLAC)
         {
@@ -391,7 +403,7 @@ bool DecoderFLAC::initialize()
         qCDebug(plugin, "Ogg FLAC stream found");
         setProperty(Qmmp::FORMAT_NAME, u"Ogg FLAC"_s);
     }
-    else if(!memcmp(buf, "fLaC", 4))
+    else if(!memcmp(probeBuffer, "fLaC", 4))
     {
         if(FLAC__stream_decoder_init_stream(
                 m_data->decoder,
