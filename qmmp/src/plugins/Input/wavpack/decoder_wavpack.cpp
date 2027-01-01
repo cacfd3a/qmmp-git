@@ -241,7 +241,7 @@ void DecoderWavPack::next()
     if(m_parser && m_track +1 <= m_parser->count())
     {
         m_track++;
-        m_offset = m_parser->duration(m_track);
+        m_offset = m_parser->offset(m_track);
         m_length = m_parser->duration(m_track);
         m_length_in_bytes = audioParameters().sampleRate() *
                           audioParameters().channels() *
