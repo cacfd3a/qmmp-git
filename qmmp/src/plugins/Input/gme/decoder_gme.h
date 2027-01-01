@@ -23,6 +23,7 @@
 
 #include <gme/gme.h>
 #include <qmmp/decoder.h>
+#include "gmehelper.h"
 
 class GmeHelper;
 
@@ -45,7 +46,7 @@ public:
 private:
     GmeHelper m_helper;
     Music_Emu *m_emu = nullptr;
-    qint64 m_totalTime;
+    qint64 m_totalTime = 0;
     QString m_path;
 };
 

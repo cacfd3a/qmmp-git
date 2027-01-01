@@ -38,7 +38,7 @@ bool DecoderGme::initialize()
         return false;
 
     int count = gme_track_count(m_emu);
-    if(track > count + 1 || track < 0)
+    if(track > count || track < 1)
     {
         qCWarning(plugin, "track number is out of range");
         m_helper.unload();
