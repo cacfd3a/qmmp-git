@@ -260,7 +260,7 @@ QList<TrackInfo> DecoderSndFileFactory::createPlayList(const QString &path, Trac
         const char *comment = sf_get_string(sndfile, SF_STR_COMMENT);
         info.setValue(Qmmp::COMMENT, comment ? QString::fromUtf8(comment) : QString());
         const char *genre = sf_get_string(sndfile, SF_STR_GENRE);
-        info.setValue(Qmmp::COMMENT, genre ? QString::fromUtf8(genre) : QString());
+        info.setValue(Qmmp::GENRE, genre ? QString::fromUtf8(genre) : QString());
     }
 
     if(parts & TrackInfo::Properties)
