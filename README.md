@@ -17,15 +17,17 @@ This repository is an archive which tracks the [Qmmp source code](https://source
 
 | Field&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Value |
 |:---|:---|
-| Latest SVN revision | [`r13441`](https://github.com/cacfd3a/qmmp-git/commit/4a661c63c85afd82dd710da84fb97bdec3b4e92c) |
-| Last changed | 2026-12-31 20:57:05 UTC |
+| Latest SVN revision | [`r13443`](https://github.com/cacfd3a/qmmp-git/commit/0675f014fda2d47c4fd450658514146568750413) |
+| Last changed | 2027-01-01 07:03:21 UTC |
 | Branches | [51](https://github.com/cacfd3a/qmmp-git/branches) |
 | Tags (3) | [`qmmp-2.4.3`](https://github.com/cacfd3a/qmmp-git/releases/tag/qmmp-2.4.3) [`qmmp-2.4.2`](https://github.com/cacfd3a/qmmp-git/releases/tag/qmmp-2.4.2) [`qmmp-2.4.1`](https://github.com/cacfd3a/qmmp-git/releases/tag/qmmp-2.4.1) |
 #### Recent commits (last 10)
 
 | | Revision&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Date&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; | Message |
 |---:|:---|:---|:---|
-| → | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13441`](https://github.com/cacfd3a/qmmp-git/commit/4a661c63c85afd82dd710da84fb97bdec3b4e92c) | 2026-12-31 20:12 | qtmultimedia: fixed float format |
+| → | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13443`](https://github.com/cacfd3a/qmmp-git/commit/0675f014fda2d47c4fd450658514146568750413) | 2026-12-31 22:32 | fixed remaining data size calculation for CUE tracks |
+| | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13442`](https://github.com/cacfd3a/qmmp-git/commit/91918f9794b02bea3225ce96f0f20e724162fc47) | 2026-12-31 22:08 | flac: fixed multiple bugs |
+| | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13441`](https://github.com/cacfd3a/qmmp-git/commit/4a661c63c85afd82dd710da84fb97bdec3b4e92c) | 2026-12-31 20:12 | qtmultimedia: fixed float format |
 | | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13440`](https://github.com/cacfd3a/qmmp-git/commit/d2deb7372fcf751b4c4d2d4d3486c719b9c3d686) | 2026-12-31 19:59 | qsui: fixed several crashes |
 | | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13439`](https://github.com/cacfd3a/qmmp-git/commit/32b045886bfe00fdc72c2ec99c01b858d03bfd6e) | 2026-12-31 16:49 | qsui: fixed hotkey settings |
 | | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13438`](https://github.com/cacfd3a/qmmp-git/commit/184eedf0383e57232ac0a557fd43fbfaa1d4e5ac) | 2026-12-31 16:45 | qsui: fixed preset list synchronization |
@@ -33,8 +35,6 @@ This repository is an archive which tracks the [Qmmp source code](https://source
 | | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13436`](https://github.com/cacfd3a/qmmp-git/commit/245dbe9baa2fbe06584783b2500af2940f56ac94) | 2026-12-31 16:37 | skinned: fixed crushes on some corrupted skins |
 | | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13435`](https://github.com/cacfd3a/qmmp-git/commit/b7348a78c77e52b80fcb77cdb4df26eba230c250) | 2026-12-31 16:12 | ladspa: added missing settings.endGroup() |
 | | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13434`](https://github.com/cacfd3a/qmmp-git/commit/5f9b1ec77c5605361282589fe2568b69991e1474) | 2026-12-31 16:04 | skinned: fixed possible buffer underrun |
-| | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13433`](https://github.com/cacfd3a/qmmp-git/commit/fe75dd17f0a3574a24e9ba6690154c85d8353e95) | 2026-12-31 15:56 | skinned: fixed total time updatig |
-| | **[`master`](https://github.com/cacfd3a/qmmp-git/tree/master)**/[`r13432`](https://github.com/cacfd3a/qmmp-git/commit/cd8db66b3ff39175695a43122d0f650f508d2f5b) | 2026-12-31 15:46 | fixed default output format for pipewire and pulseaudio |
 ## Description
 Qmmp is an audio-player, written with the help of the Qt library. The user interface is similar to [Winamp](https://nl.wikipedia.org/wiki/Winamp) or [XMMS](https://nl.wikipedia.org/wiki/XMMS). Alternative user interfaces are available, for example by downloading `.wsz` files from the [Webamp Skin Museum](https://skins.webamp.org/).
 
