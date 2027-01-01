@@ -44,21 +44,30 @@ FFmpegMetaDataModel::FFmpegMetaDataModel(const QString &path, bool readOnly) : M
         avformat_find_stream_info(in, nullptr);
         av_read_play(in);
 
-        const AVCodecParameters *c = nullptr;
+        const AVCodecParameters *codecParams = nullptr;
+        int streamIndex = -1;
 
         for (uint idx = 0; idx < in->nb_streams; idx++)
         {
-            c = in->streams[idx]->codecpar;
-
+            AVCodecParameters *c = in->streams[idx]->codecpar;
             if(c->codec_type == AVMEDIA_TYPE_VIDEO && c->codec_id == AV_CODEC_ID_MJPEG)
+            {
+                codecParams = c;
+                streamIndex = idx;
                 break;
+            }
         }
-        if(c)
+        if(codecParams)
         {
             AVPacket *pkt = av_packet_alloc();
-            if(!av_read_frame(in, pkt))
+            while(!av_read_frame(in, pkt))
             {
-                m_image.loadFromData(QByteArray((const char*)pkt->data, pkt->size));
+                if(pkt->stream_index == streamIndex)
+                {
+                    m_image.loadFromData(QByteArray((const char*)pkt->data, pkt->size));
+                    av_packet_unref(pkt);
+                    break;
+                }
                 av_packet_unref(pkt);
             }
             av_packet_free(&pkt);
